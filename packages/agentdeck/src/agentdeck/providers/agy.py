@@ -19,7 +19,7 @@ from pathlib import Path
 from ..model import Item, Kind
 from ..plan import Plan
 from .base import StashProvider
-from .claude import _describe, _mcp, _projects, _read_json, _skills, md_agent_content, md_render_agent, read_frontmatter
+from .claude import _describe, _mcp, _projects, _read_json, _skills, md_agent_content, md_render_agent, scan_frontmatter
 
 ID = "agy"
 
@@ -32,7 +32,7 @@ def _agents(root: Path) -> Iterator[Item]:
     if not root.is_dir():
         return
     for f in sorted(root.glob("*.agent.md")):
-        meta, _, warns = read_frontmatter(f)
+        meta, _, warns = scan_frontmatter(f)
         if not meta and not warns:
             warns.append("no YAML frontmatter: agy ignores this agent")
         else:

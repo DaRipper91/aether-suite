@@ -7,7 +7,7 @@ import shlex
 from collections import Counter
 from pathlib import Path
 
-from . import sync, usage
+from . import catalog, sync, usage
 from .model import Item, Kind, load_state, mask_secrets, short, state_file
 from .plan import Plan
 from .providers import CANONICAL_PROVIDERS, PROVIDERS, resolve_provider
@@ -25,13 +25,15 @@ FILTERS = ("kind", "scope", "tag", "enabled", "provider", "warn", "fav", "sync",
 
 
 def load() -> list[Item]:
-    """Scan every provider and attach tags/favorites. ~0.4 s for ~600 items, so no cache."""
+    """Scan every provider and attach tags/favorites. Unchanged markdown files come from the saved catalog."""
+    catalog.begin()
     seen_providers: set[str] = set()
     items: list[Item] = []
     for p in PROVIDERS.values():
         if p.id not in seen_providers:
             seen_providers.add(p.id)
             items.extend(p.scan())
+    catalog.save()
     state = load_state()
     user_tags, favs = state.get("tags") or {}, state.get("favorites") or {}
     sync.annotate(items)

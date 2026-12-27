@@ -142,6 +142,9 @@ def status_mark(item: Item, roles: dict[str, str]) -> tuple[str, str, str]:
     return "✓", "On", roles["success"]
 
 
+CARD_MINIMUM = 40
+
+
 class ItemCardWidget(QWidget):
     """One deck item as a card: name and state, a one-line description, then tool · kind · scope.
 
@@ -226,7 +229,11 @@ class ItemCardWidget(QWidget):
             "padding: 0px 7px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;")
 
     def sizeHint(self) -> QSize:
-        return QSize(320, 84 if self.item.description else 64)
+        return self.size_for(self.item)
+
+    @staticmethod
+    def size_for(item: Item) -> QSize:
+        return QSize(320, 84 if item.description else 64)
 
     def enterEvent(self, event) -> None:  # noqa: N802
         self._shadow.setColor(QColor(themes.active().role("success")))
@@ -658,6 +665,9 @@ class DeckWidget(QWidget):
         self.items_list.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.items_list.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.items_list.itemSelectionChanged.connect(self._preview)
+        bar = self.items_list.verticalScrollBar()
+        bar.valueChanged.connect(lambda _: self._fill_visible_cards())
+        bar.rangeChanged.connect(lambda *_: self._fill_visible_cards())
         self.items_list.itemActivated.connect(self._on_item_activated)  # Enter or double-click
         self.items_list.addActions(list(self.actions_by_label.values()))
         self.items_list.setContextMenuPolicy(Qt.ContextMenuPolicy.ActionsContextMenu)  # Menu key / Shift+F10
@@ -1271,6 +1281,30 @@ class DeckWidget(QWidget):
         self.search.setText(flt)
         self.search.setFocus()
 
+    def _fill_visible_cards(self) -> None:
+        """Build cards only for rows on screen (and a screenful either side). A card per item made a large
+        deck take many seconds to redraw."""
+        rows = self.items_list.count()
+        if not rows:
+            return
+        view = self.items_list.viewport().height()
+        low, high = 0, rows - 1  # first row that reaches the screenful above the view; rows are in order
+        while low < high:
+            mid = (low + high) // 2
+            if self.items_list.visualItemRect(self.items_list.item(mid)).bottom() < -view:
+                low = mid + 1
+            else:
+                high = mid
+        for r in range(low, rows):
+            item = self.items_list.item(r)
+            # the first few are built even before the list has a size
+            if r - low >= CARD_MINIMUM and self.items_list.visualItemRect(item).top() > 2 * view:
+                break
+            if self.items_list.itemWidget(item) is None:
+                card = ItemCardWidget(self.by_id[item.data(ID_ROLE)], *self._card_style)
+                card.set_selected(item.isSelected())
+                self.items_list.setItemWidget(item, card)
+
     def _sync_card_selection(self) -> None:
         for r in range(self.items_list.count()):
             item = self.items_list.item(r)
@@ -1476,18 +1510,17 @@ class DeckWidget(QWidget):
         shown = deck.search(self.items, query) if query else sorted(self.items, key=lambda i: (i.kind, i.name))
         keep = {i.id for i in self.selected()}
         self.items_list.clear()
-        roles, light = themes.roles(self.theme), themes.is_light(self.theme)
+        self._card_style = (themes.roles(self.theme), themes.is_light(self.theme))
         for i in shown:
             item = QListWidgetItem()
             item.setData(ID_ROLE, i.id)
-            card = ItemCardWidget(i, roles, light)
-            item.setSizeHint(card.sizeHint())
+            item.setSizeHint(ItemCardWidget.size_for(i))  # the row has its height before its card exists
             self.items_list.addItem(item)
-            self.items_list.setItemWidget(item, card)
             if i.id in keep:
                 item.setSelected(True)
         if self.items_list.count() and not self.items_list.selectedItems():
             self.items_list.setCurrentRow(0)
+        self._fill_visible_cards()
         self._preview()  # row contents changed under a selection that may not have: refresh explicitly
         # P5: show empty state when the filter matches nothing
         if self.items_list.count() == 0:

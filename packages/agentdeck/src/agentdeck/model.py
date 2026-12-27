@@ -212,7 +212,7 @@ def load_hexmind_skills() -> list:
                     body = text[end + 4 :].lstrip("-\n")
                     import yaml
                     try:
-                        meta = yaml.safe_load(text[3:end]) or {}
+                        meta = yaml.load(text[3:end], Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
                     except Exception:
                         meta = {}
 

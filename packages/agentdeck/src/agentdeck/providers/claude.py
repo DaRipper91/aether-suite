@@ -15,12 +15,17 @@ from pathlib import Path
 
 import yaml
 
+from .. import catalog
 from ..model import Item, Kind, project_roots
 from ..plan import Plan
 from .base import StashProvider
 
 ID = "claude"
 SKIP_DIRS = {"node_modules", "venv", ".venv", "__pycache__", "target", "build", "dist", "site-packages"}
+
+
+# libyaml's parser where PyYAML was built with it: the same results, several times faster.
+YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
 def _home() -> Path:
@@ -39,7 +44,7 @@ def read_frontmatter(path: Path) -> tuple[dict, str, list[str]]:
         return {}, text, ["frontmatter is never closed"]
     body = text[end + 4 :].lstrip("-\n")
     try:
-        meta = yaml.safe_load(text[3:end])
+        meta = yaml.load(text[3:end], Loader=YAML_LOADER)
     except yaml.YAMLError as e:
         return {}, body, [f"bad frontmatter: {str(e).splitlines()[0]}"]
     if meta is None:
@@ -47,6 +52,11 @@ def read_frontmatter(path: Path) -> tuple[dict, str, list[str]]:
     if not isinstance(meta, dict):
         return {}, body, ["frontmatter is not a key/value mapping"]
     return meta, body, []
+
+
+def scan_frontmatter(path: Path) -> tuple[dict, str, list[str]]:
+    """read_frontmatter for listing: the body is only its first line, and unchanged files come from the catalog."""
+    return catalog.lookup(path, read_frontmatter)
 
 
 def _describe(meta: dict, body: str = "") -> str:
@@ -87,7 +97,7 @@ def _skills(root: Path, scope: str, readonly: bool = False) -> Iterator[Item]:
         if not d.is_dir():
             continue
         md = d / "SKILL.md"
-        meta, _, warns = read_frontmatter(md) if md.exists() else ({}, "", ["no SKILL.md"])
+        meta, _, warns = scan_frontmatter(md) if md.exists() else ({}, "", ["no SKILL.md"])
         declared = meta.get("name")
         if declared and str(declared) != d.name:
             warns.append(f"frontmatter name '{declared}' differs from folder name")
@@ -101,7 +111,7 @@ def _markdown(root: Path, kind: Kind, scope: str, readonly: bool = False) -> Ite
     if not root.is_dir():
         return
     for f in sorted(root.rglob("*.md")):
-        meta, body, warns = read_frontmatter(f)
+        meta, body, warns = scan_frontmatter(f)
         name = ":".join(f.relative_to(root).with_suffix("").parts)
         if kind is Kind.AGENT:
             body = ""  # an agent's body is its prompt, not a description

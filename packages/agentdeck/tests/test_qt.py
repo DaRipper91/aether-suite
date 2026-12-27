@@ -930,3 +930,14 @@ def test_devices_page_fills_a_large_fleet_quickly(home, tmp_path):
         assert widget.devices_table.updatesEnabled()
     finally:
         widget.close()
+
+
+def test_cards_are_built_only_for_rows_near_the_view(w):
+    from agentdeck.model import Item, Kind
+
+    w._populate([Item(Kind.SKILL, f"s{n:04}", "claude", "global", f"/x/{n}", "d") for n in range(600)])
+    lst = w.items_list
+    built = sum(lst.itemWidget(lst.item(r)) is not None for r in range(lst.count()))
+    assert lst.count() == 600 and 0 < built < 100
+    lst.scrollToBottom()
+    assert lst.itemWidget(lst.item(599)).item.name == "s0599"

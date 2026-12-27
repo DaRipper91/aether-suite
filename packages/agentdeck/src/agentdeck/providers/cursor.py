@@ -30,6 +30,7 @@ from .claude import (
     md_agent_content,
     md_render_agent,
     read_frontmatter,
+    scan_frontmatter,
 )
 
 ID = "cursor"
@@ -53,7 +54,7 @@ def _rules(dir: Path, scope: str) -> Iterator[Item]:
     if not dir.is_dir():
         return
     for f in sorted(dir.rglob("*.mdc")):
-        meta, body, warns = read_frontmatter(f)
+        meta, body, warns = scan_frontmatter(f)
         name = ":".join(f.relative_to(dir).with_suffix("").parts)
         extra = {k: meta[k] for k in ("globs", "alwaysApply") if k in meta}
         yield Item(Kind.RULES, name, ID, scope, str(f), _describe(meta, body), warnings=warns,

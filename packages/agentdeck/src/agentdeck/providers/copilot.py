@@ -33,7 +33,7 @@ from .claude import (
     _skills,
     md_agent_content,
     md_render_agent,
-    read_frontmatter,
+    scan_frontmatter,
 )
 
 ID = "copilot"
@@ -66,7 +66,7 @@ def _flat_skills(dir: Path, scope: str) -> Iterator[Item]:
     if not dir.is_dir():
         return
     for f in sorted(dir.glob("*.md")):
-        meta, body, warns = read_frontmatter(f)
+        meta, body, warns = scan_frontmatter(f)
         yield Item(Kind.SKILL, f.stem, ID, scope, str(f), _describe(meta, body), warnings=warns)
 
 

@@ -33,6 +33,7 @@ def home(tmp_path, monkeypatch) -> Path:
     monkeypatch.setenv("HOME", str(h))
     monkeypatch.delenv("XDG_DATA_HOME", raising=False)
     monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
+    monkeypatch.delenv("XDG_CACHE_HOME", raising=False)
     c = h / ".claude"
 
     skill(c / "skills", "pdf-tools", "Fill, merge, and split PDF files with pypdf and qpdf.")
