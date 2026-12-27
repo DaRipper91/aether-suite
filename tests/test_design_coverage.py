@@ -117,7 +117,7 @@ def test_mimir_down_shows_the_card_with_command_and_retry(qapp, theme, monkeypat
         assert view.card_visible()
         if mimir._HAS_WEBENGINE:
             assert "isn't running" in view._card.title.text()
-            assert view._card.command.text() == "python -m mimir serve"
+            assert view._card.command.text() == "cd packages/mimir && uv run --no-sync python -m mimir serve"
             assert view._retry is not None and view._retry.text() == "Retry"
         else:
             assert view._card.command.text() == "python -m mimir open"

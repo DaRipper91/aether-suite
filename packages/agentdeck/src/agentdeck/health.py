@@ -142,6 +142,8 @@ def doctor(items: list[Item], probe: bool = False) -> list[Finding]:
     cfg = config_file()
     try:
         tomllib.loads(cfg.read_text())
+    except FileNotFoundError:
+        pass
     except (OSError, tomllib.TOMLDecodeError) as e:
         out.append(Finding("error", None,
                            f"config.toml is not valid TOML ({e}); project_roots defaults to ~/Projects"))

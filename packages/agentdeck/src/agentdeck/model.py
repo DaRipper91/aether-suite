@@ -150,6 +150,8 @@ def project_roots() -> list[Path]:
     cfg = config_file()
     try:
         raw = tomllib.loads(cfg.read_text())
+    except FileNotFoundError:
+        roots = None
     except (OSError, tomllib.TOMLDecodeError) as e:
         print(f"agentdeck: warning: {cfg} is not valid TOML ({e}); using default project roots",
               file=sys.stderr)

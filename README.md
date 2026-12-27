@@ -46,7 +46,6 @@ Press `F1` for a guided tour and `Ctrl+P` for the command palette.
 For the Mímir tab, start Mímir in a second terminal:
 
 ```bash
-uv pip install -r packages/mimir/requirements.txt
 cd packages/mimir && uv run --no-sync python -m mimir serve
 ```
 

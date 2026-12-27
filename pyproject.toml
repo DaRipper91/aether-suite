@@ -14,7 +14,7 @@ dependencies = ["PySide6>=6.5", "pyte"]
 [project.optional-dependencies]
 deck = ["agentdeck[qt]"]
 room = ["hexmind[qt]"]  # the qt extra, because the Room tab is the Qt widget
-mimir = ["PySide6-Addons>=6.5"]  # QtWebEngine lives in PySide6-Addons
+mimir = ["PySide6-Addons>=6.5", "fastapi>=0.110", "uvicorn>=0.29"]  # web view, and the Mímir server
 all = ["aether-suite[deck,room,mimir]"]
 dev = ["pytest>=8", "pytest-qt>=4.4", "ruff>=0.8", "pillow>=10"]
 

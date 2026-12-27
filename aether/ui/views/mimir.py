@@ -145,7 +145,7 @@ class MimirView(QWidget):
             "Mímir isn't running.",
             f"Mímir is not running on 127.0.0.1:{_mimir_port()}, so its firewall and control deck "
             "can't show here. Start it, then press Retry.",
-            "python -m mimir serve",
+            "cd packages/mimir && uv run --no-sync python -m mimir serve",
         )
 
     def _on_load_finished(self, ok: bool) -> None:
