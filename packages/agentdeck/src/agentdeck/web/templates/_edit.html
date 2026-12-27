@@ -1,0 +1,13 @@
+<section class="editor" aria-labelledby="editor-title">
+  <h2 id="editor-title" tabindex="-1" autofocus>Edit {{ it.name }}</h2>
+  <p class="muted">Raw file editor · Saving opens a reviewable plan and can be undone.</p>
+  <form id="editor-form" hx-post="/edit/plan" hx-target="#dialog">
+    <input type="hidden" name="id" value="{{ it.id }}">
+    <label for="content">Contents</label>
+    <textarea id="content" name="content" spellcheck="false" autofocus>{{ content }}</textarea>
+    <div class="bar">
+      <button class="primary">Review save</button>
+      <button type="button" hx-get="/blank" hx-target="#panel">Cancel</button>
+    </div>
+  </form>
+</section>

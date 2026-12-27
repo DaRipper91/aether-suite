@@ -1,0 +1,38 @@
+<section class="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title" tabindex="-1" autofocus>Getting started with agentdeck</h2>
+  <p>agentdeck catalogs the skills, agents, commands, MCP servers, and plugins used by Claude Code, Codex, and Antigravity. It always shows a plan before changing a file.</p>
+
+  <details open>
+    <summary>Browse and find items</summary>
+    <ul>
+      <li>Use the left sidebar to narrow the catalog by type, provider, state, scope, or tag.</li>
+      <li>Use Search for names and descriptions. Combine words with filters such as <code>kind:skill</code>, <code>provider:codex</code>, <code>tag:review</code>, <code>enabled:no</code>, <code>warn:yes</code>, <code>fav:yes</code>, <code>sync:attention</code>, and <code>used:no</code>.</li>
+      <li>Click an item name to see its metadata, warnings, and a safe preview of its contents.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Select and organize</summary>
+    <ul>
+      <li>Tick one or more rows, then use <strong>Disable</strong>, <strong>Enable</strong>, or <strong>Delete</strong>. Disable is reversible; Delete uses the system trash where available.</li>
+      <li><strong>Fav</strong> marks selected items for the Favorites filter. <strong>Tag</strong> adds space-separated tags; prefix a tag with <code>-</code> to remove it.</li>
+      <li>Choose a destination scope or type a project path, then use <strong>Copy to</strong> or <strong>Move to</strong>. Copy creates a tracked copy, so later edits can be compared and synchronized.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Resolve tracked-copy changes</summary>
+    <p>Open a tracked item to see its state and any diff. <strong>Push source to copy</strong> updates the copy, <strong>Pull copy to source</strong> brings an intentional copy edit back, and <strong>Detach</strong> stops tracking without deleting either file.</p>
+  </details>
+
+  <details>
+    <summary>Stay safe and recover</summary>
+    <ul>
+      <li>Every file-changing action first opens a plan. Review it and choose Apply; canceling changes nothing.</li>
+      <li><strong>Doctor</strong> checks malformed files, weak descriptions, duplicates, and MCP-server configuration. Click a finding's name to inspect it.</li>
+      <li><strong>History</strong> shows completed changes. <strong>Undo</strong> reverses the newest change after showing what it will restore.</li>
+    </ul>
+  </details>
+
+  <p class="muted">The terminal UI has the same workflow; press <kbd>?</kbd> there for its keyboard guide.</p>
+</section>

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aether-suite"
+version = "0.4.0"
+description = "Desktop host suite for your AI team: Room (Hexmind), Deck (agentdeck) and a Workspace."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["PySide6>=6.5", "pyte"]
+
+[project.optional-dependencies]
+deck = ["agentdeck[qt]"]
+room = ["hexmind[qt]"]  # the qt extra, because the Room tab is the Qt widget
+mimir = ["PySide6-Addons>=6.5"]  # QtWebEngine lives in PySide6-Addons
+all = ["aether-suite[deck,room,mimir]"]
+dev = ["pytest>=8", "pytest-qt>=4.4", "ruff>=0.8", "pillow>=10"]
+
+[project.scripts]
+aether = "aether.cli:entry"
+aether-termux = "aether.termux_app:entry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aether"]
+
+# The source archive carries the app, its tests, docs and packaging files.
+[tool.hatch.build.targets.sdist]
+include = ["/aether", "/tests", "/docs", "/packaging", "/README.md", "/LICENSE", "/CHANGELOG.md", "/pyproject.toml"]
+
+[tool.ruff]
+extend-exclude = ["packages"]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["packages"]
+addopts = "-q"
+
+# The guests live in this repository, so one clone installs everything.
+[tool.uv.sources]
+hexmind = { path = "packages/hexmind", editable = true }
+agentdeck = { path = "packages/agentdeck", editable = true }

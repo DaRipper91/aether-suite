@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" role="img" aria-label="Write pipeline: scan, preview diff, write on, SHA check, backup and atomic write, journal with undo. A changed file stops at a 409 conflict.">
+<style>
+.node .hl{opacity:0;animation:hl 5.4s ease-in-out infinite}
+@keyframes hl{0%,100%{opacity:0}6%{opacity:.14}20%{opacity:0}}
+.flow{stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.blink{animation:bl 2.7s ease-in-out infinite}
+@keyframes bl{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="300" rx="16" fill="#0b0e13"/>
+<rect x=".75" y=".75" width="1198.5" height="298.5" rx="15.5" fill="none" stroke="#263240" stroke-width="1.5"/>
+<text x="24" y="38" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="13" fill="#9aa7b3" letter-spacing="3">EVERY CHANGE TAKES THE SAME ROAD</text>
+<line x1="206" y1="116.0" x2="220" y2="116.0" stroke="#5d6f82" stroke-width="2"/><line x1="402" y1="116.0" x2="416" y2="116.0" stroke="#5d6f82" stroke-width="2"/><line x1="598" y1="116.0" x2="612" y2="116.0" stroke="#5d6f82" stroke-width="2"/><line x1="794" y1="116.0" x2="808" y2="116.0" stroke="#5d6f82" stroke-width="2"/><line x1="990" y1="116.0" x2="1004" y2="116.0" stroke="#5d6f82" stroke-width="2"/>
+<line x1="24" y1="190" x2="1186" y2="190" stroke="#263240" stroke-width="2"/>
+<circle cx="115.0" cy="190" r="3.5" fill="#5d6f82"/><circle cx="311.0" cy="190" r="3.5" fill="#5d6f82"/><circle cx="507.0" cy="190" r="3.5" fill="#5d6f82"/><circle cx="703.0" cy="190" r="3.5" fill="#5d6f82"/><circle cx="899.0" cy="190" r="3.5" fill="#5d6f82"/><circle cx="1095.0" cy="190" r="3.5" fill="#5d6f82"/>
+<path class="flow" d="M24 190 H1186" stroke="#5fe3a1" stroke-width="2" fill="none" opacity=".9"/>
+<g class="node" style="animation-delay:0.0s">
+<rect x="24" y="60" width="182" height="112" rx="12" fill="#10151c" stroke="#8fd3e8" stroke-opacity=".55"/>
+<rect class="hl" x="24" y="60" width="182" height="112" rx="12" fill="#8fd3e8" style="animation-delay:0.0s"/>
+<text x="40" y="88" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="12" fill="#9aa7b3" letter-spacing="2">01</text>
+<text x="188" y="90" text-anchor="end" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="20" fill="#8fd3e8" font-weight="700">⌕</text>
+<text x="40" y="124" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="17" font-weight="800" fill="#8fd3e8" letter-spacing="1">SCAN</text>
+<text x="40" y="150" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="12.5" fill="#dce6ee">read-only inventory</text>
+</g><g class="node" style="animation-delay:0.9s">
+<rect x="220" y="60" width="182" height="112" rx="12" fill="#10151c" stroke="#8fd3e8" stroke-opacity=".55"/>
+<rect class="hl" x="220" y="60" width="182" height="112" rx="12" fill="#8fd3e8" style="animation-delay:0.9s"/>
+<text x="236" y="88" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="12" fill="#9aa7b3" letter-spacing="2">02</text>
+<text x="384" y="90" text-anchor="end" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="20" fill="#8fd3e8" font-weight="700">±</text>
+<text x="236" y="124" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="17" font-weight="800" fill="#8fd3e8" letter-spacing="1">PREVIEW</text>
+<text x="236" y="150" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="12.5" fill="#dce6ee">unified diff + SHA-256</text>
+</g><g class="node" style="animation-delay:1.8s">
+<rect x="416" y="60" width="182" height="112" rx="12" fill="#10151c" stroke="#e8b45f" stroke-opacity=".55"/>
+<rect class="hl" x="416" y="60" width="182" height="112" rx="12" fill="#e8b45f" style="animation-delay:1.8s"/>
+<text x="432" y="88" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="12" fill="#9aa7b3" letter-spacing="2">03</text>
+<text x="580" y="90" text-anchor="end" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="20" fill="#e8b45f" font-weight="700">✎</text>
+<text x="432" y="124" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="17" font-weight="800" fill="#e8b45f" letter-spacing="1">WRITE ON</text>
+<text x="432" y="150" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="12.5" fill="#dce6ee">you flip the switch</text>
+</g><g class="node" style="animation-delay:2.7s">
+<rect x="612" y="60" width="182" height="112" rx="12" fill="#10151c" stroke="#8fd3e8" stroke-opacity=".55"/>
+<rect class="hl" x="612" y="60" width="182" height="112" rx="12" fill="#8fd3e8" style="animation-delay:2.7s"/>
+<text x="628" y="88" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="12" fill="#9aa7b3" letter-spacing="2">04</text>
+<text x="776" y="90" text-anchor="end" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="20" fill="#8fd3e8" font-weight="700">#</text>
+<text x="628" y="124" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="17" font-weight="800" fill="#8fd3e8" letter-spacing="1">SHA CHECK</text>
+<text x="628" y="150" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="12.5" fill="#dce6ee">unchanged since preview?</text>
+</g><g class="node" style="animation-delay:3.6s">
+<rect x="808" y="60" width="182" height="112" rx="12" fill="#10151c" stroke="#5fe3a1" stroke-opacity=".55"/>
+<rect class="hl" x="808" y="60" width="182" height="112" rx="12" fill="#5fe3a1" style="animation-delay:3.6s"/>
+<text x="824" y="88" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="12" fill="#9aa7b3" letter-spacing="2">05</text>
+<text x="972" y="90" text-anchor="end" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="20" fill="#5fe3a1" font-weight="700">✓</text>
+<text x="824" y="124" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="17" font-weight="800" fill="#5fe3a1" letter-spacing="1">BACKUP + WRITE</text>
+<text x="824" y="150" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="12.5" fill="#dce6ee">copy, then atomic replace</text>
+</g><g class="node" style="animation-delay:4.5s">
+<rect x="1004" y="60" width="182" height="112" rx="12" fill="#10151c" stroke="#c4b2f2" stroke-opacity=".55"/>
+<rect class="hl" x="1004" y="60" width="182" height="112" rx="12" fill="#c4b2f2" style="animation-delay:4.5s"/>
+<text x="1020" y="88" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="12" fill="#9aa7b3" letter-spacing="2">06</text>
+<text x="1168" y="90" text-anchor="end" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="20" fill="#c4b2f2" font-weight="700">↺</text>
+<text x="1020" y="124" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="17" font-weight="800" fill="#c4b2f2" letter-spacing="1">JOURNAL</text>
+<text x="1020" y="150" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="12.5" fill="#dce6ee">History · one-click undo</text>
+</g>
+<circle r="6" fill="#5fe3a1"><animateMotion dur="5.4s" repeatCount="indefinite" path="M24 190 H1186"/></circle>
+<path d="M703.0 196 V214" stroke="#f2848b" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+<g class="blink"><rect x="553.0" y="214" width="300" height="40" rx="20" fill="#2a1114" stroke="#f2848b"/>
+<text x="703.0" y="239" text-anchor="middle" font-family='ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace' font-size="13.5" fill="#f2848b" font-weight="700">✗ 409 CONFLICT · agent edited it first</text></g>
+<text x="24" y="239" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="13" fill="#9aa7b3">Write off? Everything stops at 02: preview only.</text>
+<text x="1176" y="239" text-anchor="end" font-family='system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif' font-size="13" fill="#9aa7b3">Nothing is deleted: removal = quarantine.</text>
+</svg>

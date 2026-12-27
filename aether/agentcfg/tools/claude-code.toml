@@ -1,0 +1,14 @@
+id = "claude-code"
+name = "Claude Code"
+binaries = ["claude"]
+packages = { rpm = [], npm = ["@anthropic-ai/claude-code"] }
+paths = ["~/.claude", "~/.claude.json", "~/.config/claude", "~/.cache/claude"]
+credential_files = ["~/.claude/.credentials.json", "~/.claude.json"]
+global_instructions = ["~/.claude/CLAUDE.md"]
+project_instructions = ["CLAUDE.md", "CLAUDE.local.md", ".claude/rules/*.md"]
+skills = ["~/.claude/skills"]
+agents = ["~/.claude/agents"]
+dictated = ["~/.claude/CLAUDE.md"]
+verified_on = "2026-12-18"
+source = "https://code.claude.com/docs/en/memory"
+notes = "Ancestor CLAUDE.md files load at launch, subdirectory ones when files there are read. Import depth limit unverified."

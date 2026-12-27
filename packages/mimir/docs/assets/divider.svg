@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 32" width="100%" height="32">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace; font-size: 11px; }
+    @media (prefers-color-scheme: light) {
+      .line { stroke: #c2d1db !important; }
+      .pill-bg { fill: #f0f4f8 !important; stroke: #c2d1db !important; }
+      .tag { fill: #1a252f !important; }
+      .sub { fill: #6c7a87 !important; }
+    }
+  </style>
+  <line class="line" x1="0" y1="16" x2="360" y2="16" stroke="#1d2631" stroke-width="1.5"/>
+  
+  <!-- Central Telemetry Pill -->
+  <g transform="translate(380, 4)">
+    <rect class="pill-bg" x="0" y="0" width="440" height="24" rx="4" fill="#0f141b" stroke="#1d2631" stroke-width="1"/>
+    <circle cx="16" cy="12" r="3.5" fill="#5fe3a1"/>
+    <text class="mono tag" x="28" y="16" fill="#d6e2ea" font-weight="700">ᛗ MÍMIR CONTROL PLANE</text>
+    <text class="mono sub" x="188" y="16" fill="#7d8b97">|</text>
+    <circle cx="204" cy="12" r="3.5" fill="#8fd3e8"/>
+    <text class="mono tag" x="216" y="16" fill="#8fd3e8" font-weight="700">SHA256 GATED</text>
+    <text class="mono sub" x="320" y="16" fill="#7d8b97">|</text>
+    <circle cx="336" cy="12" r="3.5" fill="#e8b45f"/>
+    <text class="mono tag" x="348" y="16" fill="#e8b45f" font-weight="700">ZERO DATA LOSS</text>
+  </g>
+
+  <line class="line" x1="840" y1="16" x2="1200" y2="16" stroke="#1d2631" stroke-width="1.5"/>
+</svg>

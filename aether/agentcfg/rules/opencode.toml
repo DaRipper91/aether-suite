@@ -1,0 +1,38 @@
+tool = "opencode"
+version_tested = "v2.6.4"
+verified_on = "2026-12-18"
+source = "https://opencode.ai/docs/instructions.md"
+
+[global]
+files = ["~/.config/opencode/AGENTS.md"]
+fallback_files = ["~/.claude/CLAUDE.md"]   # used when there is no global AGENTS.md
+mode = "all"
+status = "doc"
+
+[project]
+bound = "git_root"            # from the working directory toward the home folder; outside home, up to the project root
+order = "nearest_first"       # the page does not give the order among AGENTS.md files
+names = ["AGENTS.md"]
+names_alt = ["CLAUDE.md"]     # read in a directory that has no AGENTS.md; AGENTS.md always wins
+names_alt_status = "tested"   # v2.6.4 session in ~ with no ~/AGENTS.md recorded ~/CLAUDE.md (2026-12-18)
+per_directory = "first"
+# `instructions` entries load after the AGENTS.md files. Project files tested on 2.6.4 (relative, glob, absolute);
+# the global file's entries are not tested.
+instructions_config = ["~/.config/opencode/opencode.json", "opencode.json", ".opencode/opencode.json"]
+status = "unverified"
+
+[lazy]
+mode = "below_cwd"            # reading a file or listing a folder loads AGENTS.md files between that target and the workspace, nearest first
+status = "doc"
+
+[imports]
+syntax = "none"
+status = "doc"
+
+[[note]]
+text = "The docs do not say the instructions array is unresolved in v2, but an earlier note claimed it; behaviour on v2.6.4 has not been tested (needs a configured model provider)."
+status = "unverified"
+
+[[note]]
+text = "Entries in `instructions`: relative paths or globs (searched in each directory from the workspace up to the project root), ~/ paths, absolute paths, and http(s) URLs (fetched at config load with a 5 second timeout, never fetched here)."
+status = "doc"

@@ -1,0 +1,307 @@
+/* Aether — generated from tokens.json */
+:root, [data-theme="aether-core"] {
+  --fg-primary: #c9a84c; /* Slot 0. Primary text on bg-primary, bg-secondary and bg-tertiary; also the palette's accent (see accent-gold). Passes AA on bg-primary in every theme here (Moss & Rust on bg-tertiary is only 4.26:1). */
+  --fg-secondary: #e0d0ff; /* Slot 1. Secondary copy and status-bar labels on bg-primary and bg-secondary. Under 4.5:1 in Midnight Steel (on bg-secondary), Moss & Rust and Solar Ember: keep it to labels there, or use fg-primary. */
+  --fg-muted: #7a6890; /* Slot 2. Idle nav items, idle tabs, the workspace-root chip. Below 4.5:1 on bg-primary in most palettes (Aether Core 3.72:1), a known gap in the source. Never use it for body copy. */
+  --border: #3d1f7a; /* Slot 3 (border_color / border_default). 1px hairlines: nav rail edge, pane titles, tabs, inputs, group boxes, splitter handles. Decorative: under 3:1 on bg-primary in most palettes, so a control never relies on it alone. */
+  --bg-tertiary: #321860; /* Slot 4. Hover and selected surfaces: nav item hover/checked, tab hover, input fields, dialog buttons, scrollbar handles, tree selection. */
+  --bg-secondary: #261245; /* Slot 5. Panels and chrome: nav rail, pane titles, status bar, idle tabs, tooltips, toasts, group boxes. */
+  --bg-primary: #1a0b2e; /* Slot 6, the darkest. Window, editor, terminal, tree and dialog background. Also the text colour on an accent-gold selection. */
+  --accent-gold: var(--fg-primary); /* Alias of slot 0. The one active colour: checked nav item, selected tab edge, pane and group titles, focus and hover borders, scrollbar hover, selection fill, splitter hover. */
+  --accent-primary: var(--fg-primary); /* Alias of slot 0, kept for code that asks for accent_primary. */
+  --accent-secondary: var(--fg-secondary); /* Alias of slot 1, kept for code that asks for accent_secondary. */
+  --border-active: var(--fg-primary); /* Alias of slot 0. A border that marks the active element. */
+  --bg-glass: #261245a6; /* bg-secondary at 65% alpha, behind blur-glass. Floating chrome: the bar, nav rail, toasts, tooltips, title bars. Text on it reads as on bg-secondary (the aurora behind is dark enough). */
+  --accent-glow: #c9a84c66; /* accent-gold at 40% alpha. The halo around the focused window, active workspace pill and focused field; text-shadow on titles. Decoration only, never a text colour. */
+  --bg-window-glass: #1a0b2ecc; /* bg-primary at 80% alpha, behind blur-glass. The body of every floating window; editor, terminal and tree text sits on it. Kept dense so text contrast stays within 3% of bg-primary. */
+  --glass-highlight: #ffffff1f; /* The 1px light catch along the top edge of glass, and the shimmer sweep on the active pill. Decoration only. */
+  --aurora-a: #c44dff47; /* accent-purple at 28%. One of the two slow-drifting blooms in the wallpaper, behind the glass. */
+  --aurora-b: #e0d0ff38; /* fg-secondary at 22%. The second wallpaper bloom; accent-glow is the third. */
+  --on-accent: var(--bg-primary); /* Text and glyphs on a filled accent-gold, accent-cyan or accent-lime segment (powerline bar, active workspace pill). At least 7.25:1 on gold in every theme here. */
+  --accent-crimson: #d92525; /* Fixed in every palette. Error toasts (border and text), the tree selection's 2px left mark, the navActive underline. Only 3.0-4.1:1 on bg-primary: fine for 2px+ marks and bold 13px toasts as large-ish text, short of AA for small text. */
+  --accent-purple: #c44dff; /* Fixed. The brand's second hue, paired with gold in the banner and divider art. */
+  --accent-amber: #ff8800; /* Fixed. Warning signals. */
+  --accent-cyan: #7ec8e3; /* Fixed. The active-view chip in the status bar. */
+  --accent-lime: #c8ff80; /* Fixed. The host chip in the status bar and success toasts. */
+  --syntax-keyword: #ff5555; /* Python keywords, bold. Editor only, on bg-primary. */
+  --syntax-string: #50fa7b; /* String literals. Editor only. */
+  --syntax-comment: #6272a4; /* Comments, italic. 3.2-4.4:1 on bg-primary: the dimmest syntax colour, by design. */
+  --syntax-function: #8be9fd; /* Names after def, and Markdown links. */
+  --syntax-class: #bd93f9; /* Names after class. */
+  --syntax-number: #ffb86c; /* Integer literals. */
+  --md-header: #ffd700; /* Markdown headings (# lines), bold. */
+  --md-bold: #ff79c6; /* Markdown **bold** runs, bold. */
+  --shadow-window: 0 12px 32px #000000a6; /* Every floating window and the bar. */
+  --glow-focus: 0 0 0 1px #c9a84c, 0 0 18px #c9a84c59; /* The focused window, together with a stroke-indicator accent-gold border. */
+  --glow-soft: 0 0 12px #c9a84c40; /* Active workspace pill, hovered or default buttons, focused fields. */
+  --glass-edge: inset 0 1px 0 #ffffff1f, inset 0 0 0 1px #ffffff0a; /* Every glass surface: a lit top edge and a faint inner rim so the pane reads as a sheet of glass. */
+}
+[data-theme="aether-v2"] {
+  --fg-primary: #d4af37;
+  --fg-secondary: #e0d0ff;
+  --fg-muted: #7a6890;
+  --border: #3d1f7a;
+  --bg-tertiary: #321860;
+  --bg-secondary: #261245;
+  --bg-primary: #2d1b4e;
+  --accent-gold: var(--fg-primary);
+  --accent-primary: var(--fg-primary);
+  --accent-secondary: var(--fg-secondary);
+  --border-active: var(--fg-primary);
+  --bg-glass: #261245a6;
+  --accent-glow: #d4af3766;
+  --bg-window-glass: #2d1b4ecc;
+  --aurora-b: #e0d0ff38;
+  --on-accent: var(--bg-primary);
+  --glow-focus: 0 0 0 1px #d4af37, 0 0 18px #d4af3759;
+  --glow-soft: 0 0 12px #d4af3740;
+}
+[data-theme="astral-flare"] {
+  --fg-primary: #ffecb3;
+  --fg-secondary: #00e5ff;
+  --fg-muted: #e066ff;
+  --border: #7b1fa2;
+  --bg-tertiary: #303f9f;
+  --bg-secondary: #1a237e;
+  --bg-primary: #0a0a1a;
+  --accent-gold: var(--fg-primary);
+  --accent-primary: var(--fg-primary);
+  --accent-secondary: var(--fg-secondary);
+  --border-active: var(--fg-primary);
+  --bg-glass: #1a237ea6;
+  --accent-glow: #ffecb366;
+  --bg-window-glass: #0a0a1acc;
+  --aurora-b: #00e5ff38;
+  --on-accent: var(--bg-primary);
+  --glow-focus: 0 0 0 1px #ffecb3, 0 0 18px #ffecb359;
+  --glow-soft: 0 0 12px #ffecb340;
+}
+[data-theme="boreal-night"] {
+  --fg-primary: #e0f7fa;
+  --fg-secondary: #69f0ae;
+  --fg-muted: #b388ff;
+  --border: #00bfa5;
+  --bg-tertiary: #004d40;
+  --bg-secondary: #311b92;
+  --bg-primary: #090a10;
+  --accent-gold: var(--fg-primary);
+  --accent-primary: var(--fg-primary);
+  --accent-secondary: var(--fg-secondary);
+  --border-active: var(--fg-primary);
+  --bg-glass: #311b92a6;
+  --accent-glow: #e0f7fa66;
+  --bg-window-glass: #090a10cc;
+  --aurora-b: #69f0ae38;
+  --on-accent: var(--bg-primary);
+  --glow-focus: 0 0 0 1px #e0f7fa, 0 0 18px #e0f7fa59;
+  --glow-soft: 0 0 12px #e0f7fa40;
+}
+[data-theme="midnight-steel"] {
+  --fg-primary: #a6b2c6;
+  --fg-secondary: #6d7aa0;
+  --fg-muted: #5e536d;
+  --border: #164d81;
+  --bg-tertiary: #1d2b49;
+  --bg-secondary: #032448;
+  --bg-primary: #02040d;
+  --accent-gold: var(--fg-primary);
+  --accent-primary: var(--fg-primary);
+  --accent-secondary: var(--fg-secondary);
+  --border-active: var(--fg-primary);
+  --bg-glass: #032448a6;
+  --accent-glow: #a6b2c666;
+  --bg-window-glass: #02040dcc;
+  --aurora-b: #6d7aa038;
+  --on-accent: var(--bg-primary);
+  --glow-focus: 0 0 0 1px #a6b2c6, 0 0 18px #a6b2c659;
+  --glow-soft: 0 0 12px #a6b2c640;
+}
+[data-theme="moss-rust"] {
+  --fg-primary: #d4b594;
+  --fg-secondary: #a38665;
+  --fg-muted: #a76544;
+  --border: #5a5e49;
+  --bg-tertiary: #84362b;
+  --bg-secondary: #4d2f24;
+  --bg-primary: #1e2a23;
+  --accent-gold: var(--fg-primary);
+  --accent-primary: var(--fg-primary);
+  --accent-secondary: var(--fg-secondary);
+  --border-active: var(--fg-primary);
+  --bg-glass: #4d2f24a6;
+  --accent-glow: #d4b59466;
+  --bg-window-glass: #1e2a23cc;
+  --aurora-b: #a3866538;
+  --on-accent: var(--bg-primary);
+  --glow-focus: 0 0 0 1px #d4b594, 0 0 18px #d4b59459;
+  --glow-soft: 0 0 12px #d4b59440;
+}
+[data-theme="solar-ember"] {
+  --fg-primary: #e9ab54;
+  --fg-secondary: #9f6c4d;
+  --fg-muted: #96312b;
+  --border: #222f49;
+  --bg-tertiary: #211625;
+  --bg-secondary: #0f1428;
+  --bg-primary: #0b1226;
+  --accent-gold: var(--fg-primary);
+  --accent-primary: var(--fg-primary);
+  --accent-secondary: var(--fg-secondary);
+  --border-active: var(--fg-primary);
+  --bg-glass: #0f1428a6;
+  --accent-glow: #e9ab5466;
+  --bg-window-glass: #0b1226cc;
+  --aurora-b: #9f6c4d38;
+  --on-accent: var(--bg-primary);
+  --glow-focus: 0 0 0 1px #e9ab54, 0 0 18px #e9ab5459;
+  --glow-soft: 0 0 12px #e9ab5440;
+}
+[data-theme="lavender-mist"] {
+  --fg-primary: #dfe4ee;
+  --fg-secondary: #b2a8de;
+  --fg-muted: #af7696;
+  --border: #666ab9;
+  --bg-tertiary: #60466c;
+  --bg-secondary: #452836;
+  --bg-primary: #191626;
+  --accent-gold: var(--fg-primary);
+  --accent-primary: var(--fg-primary);
+  --accent-secondary: var(--fg-secondary);
+  --border-active: var(--fg-primary);
+  --bg-glass: #452836a6;
+  --accent-glow: #dfe4ee66;
+  --bg-window-glass: #191626cc;
+  --aurora-b: #b2a8de38;
+  --on-accent: var(--bg-primary);
+  --glow-focus: 0 0 0 1px #dfe4ee, 0 0 18px #dfe4ee59;
+  --glow-soft: 0 0 12px #dfe4ee40;
+}
+:root {
+  --space-2: 2px; /* Nav button margin, tab gap, status chip vertical padding. */
+  --space-4: 4px; /* Nav rail side padding and item spacing. */
+  --space-5: 5px; /* Tooltip vertical padding. */
+  --space-6: 6px; /* Control and tab vertical padding; group title side padding. */
+  --space-8: 8px; /* Nav rail top padding; status chip side padding. */
+  --space-9: 9px; /* Tooltip side padding. */
+  --space-10: 10px; /* Nav button padding; control side padding; pane title and toast vertical padding. Gap between tiled windows. */
+  --space-12: 12px; /* Pane title side padding; group box top padding and title inset. */
+  --space-14: 14px; /* Tab side padding; group box top margin; brand bottom padding. Outer gap from the screen edge. */
+  --space-16: 16px; /* Dialog button side padding. */
+  --space-18: 18px; /* Toast side padding. */
+  --radius-sm: 3px; /* Theme chip hover in the status bar. */
+  --radius-md: 4px; /* Inputs, dialog buttons, tooltips, tab top corners, scrollbar handles. */
+  --radius-lg: 6px; /* Nav rail buttons, group boxes. */
+  --radius-xl: 8px; /* Toasts. */
+  --radius-window: 10px; /* Floating windows, the bar, the nav rail, the fetch card. */
+  --radius-pill: 999px; /* Workspace pills, tags, the scrollbar handle. */
+  --stroke-hairline: 1px; /* Every border, and the focus-visible outline. Unfocused window border. */
+  --stroke-indicator: 2px; /* Selected tab top edge, tree selection mark, splitter handle. Focused window border. */
+  --stroke-active: 3px; /* Left edge of the checked nav item. */
+  --scrollbar: 8px; /* Scrollbar track width or height. */
+  --scroll-handle-min: 20px; /* Minimum scrollbar handle length. */
+  --statusbar-height: 24px; /* Status bar minimum height. */
+  --button-min-width: 65px; /* Dialog button minimum width. */
+  --combo-arrow: 20px; /* Combo-box drop-down width. */
+  --blur-glass: 20px; /* backdrop-filter blur on all glass (with saturate 160%). */
+  --blur-aurora: 60px; /* Softens the wallpaper blooms. */
+  --motion-fast: 140ms; /* Hover colour and lift on pills, buttons, fields, tree rows. */
+  --motion-base: 240ms; /* Focus glow in and out, tab and nav selection. */
+  --motion-enter: 520ms; /* Windows and toasts entering. */
+  --motion-toast: 2500ms; /* Toast lifetime: the drain bar runs this long, matching the app's QTimer. */
+  --motion-breathe: 3200ms; /* One breath of the focused window's glow. */
+  --motion-shimmer: 2800ms; /* One shimmer sweep across the active pill or gold bar segment. */
+  --motion-ambient: 26s; /* One drift cycle of the aurora wallpaper. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* Default for hover and focus transitions. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* Windows and toasts entering: a small overshoot. */
+  --ease-ambient: cubic-bezier(0.45, 0, 0.55, 1); /* Breathing glow and aurora drift. */
+  --font-sans: "Inter Nerd Font", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono Nerd Font", "JetBrains Mono", monospace;
+  --text-nav-brand: 700 12px/1.4 var(--font-sans); /* The wordmark at the top of the nav rail, in accent-gold. */
+  --text-nav-item: 600 13px/1.4 var(--font-sans); /* Nav rail buttons: a rune, two spaces, the view name. */
+  --text-pane-title: 700 11px/1.4 var(--font-sans); /* Uppercase pane headers in accent-gold. */
+  --text-group-title: 700 11px/1.4 var(--font-sans); /* Uppercase group-box titles in dialogs, in accent-gold. */
+  --text-toast: 600 13px/1.4 var(--font-sans); /* Toast messages. */
+  --text-control: 400 12px/1.4 var(--font-sans); /* Inputs, combo boxes, spin boxes, tooltips. */
+  --text-button: 600 12px/1.4 var(--font-sans); /* Dialog buttons. */
+  --text-status: 400 11px/1.4 var(--font-sans); /* Status-bar chips. The active-view chip is bold with 1px tracking. */
+  --text-bar: 700 11px/1.4 var(--font-mono); /* Powerline bar segments, monospace, in on-accent on filled segments. */
+  --text-code: 400 14px/1.4 var(--font-mono); /* Editor, terminal and file tree. 14px is the font_size_mono default. */
+  --text-fetch-label: 700 13px/1.4 var(--font-mono); /* Keys in the fetch card, accent-gold; values are code in fg-primary. */
+}
+.nav-brand {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.nav-item {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.pane-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.group-title {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.toast {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.control {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.status {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.bar {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.fetch-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0;
+}

@@ -1,0 +1,12 @@
+<section class="dialog" aria-labelledby="plan-title">
+  <h2 id="plan-title" tabindex="-1" autofocus>Review edit: {{ it.name }}</h2>
+  <p>Save {{ changed }} changed line{{ "s" if changed != 1 else "" }} to <code>{{ short(path) }}</code>?</p>
+  <pre>{{ line }}</pre>
+  <form>
+    <input type="hidden" name="id" value="{{ it.id }}">
+    <textarea class="sr" name="old">{{ old }}</textarea>
+    <textarea class="sr" name="content">{{ content }}</textarea>
+    <button class="primary" hx-post="/edit/apply" hx-include="closest form" hx-target="#dialog" autofocus>Apply edit</button>
+    <button type="button" hx-get="/blank" hx-target="#dialog">Cancel</button>
+  </form>
+</section>

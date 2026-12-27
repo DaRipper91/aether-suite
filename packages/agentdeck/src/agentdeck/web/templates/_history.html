@@ -1,0 +1,9 @@
+<h2 tabindex="-1" autofocus>History</h2>
+{% if entries %}
+<table>
+  <thead><tr><th scope="col">when</th><th scope="col">change</th><th scope="col">actions</th></tr></thead>
+  <tbody>{% for e in entries %}<tr><td>{{ e.at[:4] }}-{{ e.at[4:6] }}-{{ e.at[6:8] }} {{ e.at[9:11] }}:{{ e.at[11:13] }}</td>
+    <td>{{ e.summary }}</td><td>{{ e.actions|length }}</td></tr>{% endfor %}</tbody>
+</table>
+<p class="muted">Undo reverses the newest change.</p>
+{% else %}<p class="muted">No changes yet.</p>{% endif %}

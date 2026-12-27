@@ -1,0 +1,14 @@
+id = "copilot-cli"
+name = "GitHub Copilot CLI"
+binaries = ["copilot"]
+packages = { rpm = [], npm = ["@github/copilot"] }
+paths = ["~/.copilot", "~/.config/github-copilot"]
+credential_files = ["~/.config/github-copilot/apps.json", "~/.config/github-copilot/hosts.json"]
+global_instructions = []
+project_instructions = [".github/copilot-instructions.md", "AGENTS.md"]
+skills = ["~/.copilot/skills"]
+agents = []
+dictated = []
+verified_on = ""
+source = "observed on this machine only"
+notes = "Loading rules not verified against documentation."

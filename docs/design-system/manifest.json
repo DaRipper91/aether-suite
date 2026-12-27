@@ -1,0 +1,148 @@
+{
+  "manifestVersion": 3,
+  "name": "Aether",
+  "namespace": "Aether",
+  "files": [
+    "assets/Brand/README.md",
+    "components/CodeEditor/README.md",
+    "components/Desktop/README.md",
+    "components/DialogButton/README.md",
+    "components/Fetch/README.md",
+    "components/Field/README.md",
+    "components/FileTree/README.md",
+    "components/GroupBox/README.md",
+    "components/NavRail/README.md",
+    "components/PaneTitle/README.md",
+    "components/Scrollbar/README.md",
+    "components/Splitter/README.md",
+    "components/StatusBar/README.md",
+    "components/Tabs/README.md",
+    "components/Terminal/README.md",
+    "components/Toast/README.md",
+    "components/Tooltip/README.md",
+    "components/bundle.css",
+    "palettes.md",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "CodeEditor",
+      "group": "Workspace",
+      "summary": "The workspace editor and terminal text: monospace on the window ground, with line numbers and fixed syntax colours."
+    },
+    {
+      "name": "Desktop",
+      "group": "Showcase",
+      "summary": "The whole host riced: a floating nav rail, tiled windows with gaps over the wallpaper, and a powerline bar.",
+      "page": true
+    },
+    {
+      "name": "DialogButton",
+      "group": "Forms",
+      "summary": "Pill buttons at the foot of a dialog."
+    },
+    {
+      "name": "Fetch",
+      "group": "Workspace",
+      "summary": "A fetch-style system card for the terminal (or an empty workspace): the rune mark beside host facts and a palette strip."
+    },
+    {
+      "name": "Field",
+      "group": "Forms",
+      "summary": "Text inputs, combo boxes and spin boxes."
+    },
+    {
+      "name": "FileTree",
+      "group": "Workspace",
+      "summary": "The workspace's filesystem explorer, drawn with box-drawing guides."
+    },
+    {
+      "name": "GroupBox",
+      "group": "Forms",
+      "summary": "A titled panel that groups settings in a dialog."
+    },
+    {
+      "name": "NavRail",
+      "group": "Navigation",
+      "summary": "A floating glass rail of workspace pills that switches between Aether's four views."
+    },
+    {
+      "name": "PaneTitle",
+      "group": "Layout",
+      "summary": "The title bar of a floating window: a rune, the pane name in caps, and three status dots."
+    },
+    {
+      "name": "Scrollbar",
+      "group": "Layout",
+      "summary": "Thin floating pill scrollbars for every scrolling pane."
+    },
+    {
+      "name": "Splitter",
+      "group": "Layout",
+      "summary": "The gap between tiled windows, which is also the drag handle."
+    },
+    {
+      "name": "StatusBar",
+      "group": "Navigation",
+      "summary": "A floating powerline bar along the bottom: the active view and branch on the left, root, theme and host on the right."
+    },
+    {
+      "name": "Tabs",
+      "group": "Layout",
+      "summary": "Pill tabs across the top of the editor window."
+    },
+    {
+      "name": "Terminal",
+      "group": "Workspace",
+      "summary": "The workspace's pyte-backed terminal, riced with a coloured prompt and a glowing block cursor."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "A notification card that slides into the top-right corner and hides after 2.5 seconds."
+    },
+    {
+      "name": "Tooltip",
+      "group": "Feedback",
+      "summary": "Hover help on nav items and bar segments."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Brand",
+      "tile": "l",
+      "order": [
+        "banner.svg",
+        "divider.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Brand/banner.svg",
+          "id": "c00ea515dcaeb2e44ab665a26cc9d2e9"
+        },
+        {
+          "path": "assets/Brand/divider.svg",
+          "id": "b077b5518fd1d0a09347b82836fbf0ca"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Brand/banner.svg": {
+        "store": "blob",
+        "id": "c00ea515dcaeb2e44ab665a26cc9d2e9",
+        "bytes": 4840,
+        "type": "image/svg+xml"
+      },
+      "assets/Brand/divider.svg": {
+        "store": "blob",
+        "id": "b077b5518fd1d0a09347b82836fbf0ca",
+        "bytes": 1494,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 6334
+  }
+}

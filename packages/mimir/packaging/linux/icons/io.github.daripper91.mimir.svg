@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Mímir app icon: Mímir's well (rings) with the ᛗ rune. Colours are the design tokens
+       mm-bg #0b0e13, mm-line #263240, mm-accent #8fd3e8, mm-safe #5fe3a1.
+       No double hyphens in this comment: XML forbids them, and strict SVG loaders such as librsvg reject the file. -->
+  <defs>
+    <radialGradient id="well" cx="50%" cy="54%" r="50%">
+      <stop offset="0" stop-color="#12262d"/>
+      <stop offset="1" stop-color="#0b0e13"/>
+    </radialGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="#0b0e13"/>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#well)"/>
+  <rect x="25.5" y="25.5" width="461" height="461" rx="102.5" fill="none" stroke="#263240" stroke-width="3"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#8fd3e8" stroke-opacity=".22" stroke-width="6"/>
+  <circle cx="256" cy="256" r="146" fill="none" stroke="#8fd3e8" stroke-opacity=".38" stroke-width="6"/>
+  <path d="M190 360 V152 M322 360 V152 M190 152 L322 256 M322 152 L190 256" fill="none"
+        stroke="#5fe3a1" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

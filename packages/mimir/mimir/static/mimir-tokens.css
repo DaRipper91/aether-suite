@@ -1,0 +1,148 @@
+/* Mímir design tokens. Load before mimir.css. Every name is --mm-* so declaring them on :root
+   cannot collide with a host app (Huginn). Override any of them to re-theme.
+
+   Theme: dark by default. With no data-theme set, a light OS gets the light theme.
+   data-theme="dark" | "light" on <html> or on the panel (.mm) forces one; the panel's
+   own Theme setting writes data-theme on .mm. Only custom properties live here, so loading
+   this sheet inside a host app changes nothing outside the panel; color-scheme is set on .mm
+   in mimir.css. */
+
+:root, [data-theme="dark"] {
+  --mm-bg: #0b0e13;
+  --mm-surface-1: #10151c;
+  --mm-surface-2: #161d26;
+  --mm-surface-3: #1d2631;
+  --mm-code-bg: #080b0f;
+  --mm-line: #263240;
+  --mm-line-strong: #607386;
+  --mm-text: #dce6ee;
+  --mm-text-dim: #9aa7b3;
+  --mm-accent: #8fd3e8;
+  --mm-accent-bg: #12262d;
+  --mm-accent-line: #35788b;
+  --mm-focus: #8fd3e8;
+  --mm-safe: #5fe3a1;
+  --mm-safe-bg: #12301f;
+  --mm-safe-line: #338459;
+  --mm-warn: #e8b45f;
+  --mm-warn-bg: #2a1f0c;
+  --mm-warn-line: #5c4724;
+  --mm-danger: #f2848b;
+  --mm-danger-bg: #2a1114;
+  --mm-danger-line: #b94d57;
+  --mm-info: var(--mm-accent);
+  --mm-info-bg: #0f2128;
+  --mm-diff-add-bg: #12301f;
+  --mm-diff-add-text: #b9f5cf;
+  --mm-diff-del-bg: #3a1518;
+  --mm-diff-del-text: #ffc2c6;
+  --mm-diff-hunk: var(--mm-accent);
+  --mm-secret: #c4b2f2;
+  --mm-secret-bg: #1f1a2e;
+  --mm-shadow-0: none;
+  --mm-shadow-1: 0 1px 2px #00000066;
+  --mm-shadow-2: 0 8px 24px #000000a6;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --mm-bg: #f6f7f9;
+    --mm-surface-1: #ffffff;
+    --mm-surface-2: #eef1f4;
+    --mm-surface-3: #e3e8ed;
+    --mm-code-bg: #fbfcfd;
+    --mm-line: #d3dae1;
+    --mm-line-strong: #768392;
+    --mm-text: #18212b;
+    --mm-text-dim: #4f5d6a;
+    --mm-accent: #0b6680;
+    --mm-accent-bg: #e0f1f6;
+    --mm-accent-line: #4990a5;
+    --mm-focus: #0b6680;
+    --mm-safe: #146c43;
+    --mm-safe-bg: #dcf5e5;
+    --mm-safe-line: #519470;
+    --mm-warn: #8a5a00;
+    --mm-warn-bg: #fff3dc;
+    --mm-warn-line: #d1a75a;
+    --mm-danger: #b3261e;
+    --mm-danger-bg: #fde8e7;
+    --mm-danger-line: #ce6059;
+    --mm-info: var(--mm-accent);
+    --mm-info-bg: #e6f3f7;
+    --mm-diff-add-bg: #dcf5e5;
+    --mm-diff-add-text: #0f4a2b;
+    --mm-diff-del-bg: #fde2e2;
+    --mm-diff-del-text: #7a1a1a;
+    --mm-diff-hunk: var(--mm-accent);
+    --mm-secret: #6a4bb5;
+    --mm-secret-bg: #efeafb;
+    --mm-shadow-0: none;
+    --mm-shadow-1: 0 1px 2px #18212b1f;
+    --mm-shadow-2: 0 8px 24px #18212b33;
+  }
+}
+
+[data-theme="light"] {
+  --mm-bg: #f6f7f9;
+  --mm-surface-1: #ffffff;
+  --mm-surface-2: #eef1f4;
+  --mm-surface-3: #e3e8ed;
+  --mm-code-bg: #fbfcfd;
+  --mm-line: #d3dae1;
+  --mm-line-strong: #768392;
+  --mm-text: #18212b;
+  --mm-text-dim: #4f5d6a;
+  --mm-accent: #0b6680;
+  --mm-accent-bg: #e0f1f6;
+  --mm-accent-line: #4990a5;
+  --mm-focus: #0b6680;
+  --mm-safe: #146c43;
+  --mm-safe-bg: #dcf5e5;
+  --mm-safe-line: #519470;
+  --mm-warn: #8a5a00;
+  --mm-warn-bg: #fff3dc;
+  --mm-warn-line: #d1a75a;
+  --mm-danger: #b3261e;
+  --mm-danger-bg: #fde8e7;
+  --mm-danger-line: #ce6059;
+  --mm-info: var(--mm-accent);
+  --mm-info-bg: #e6f3f7;
+  --mm-diff-add-bg: #dcf5e5;
+  --mm-diff-add-text: #0f4a2b;
+  --mm-diff-del-bg: #fde2e2;
+  --mm-diff-del-text: #7a1a1a;
+  --mm-diff-hunk: var(--mm-accent);
+  --mm-secret: #6a4bb5;
+  --mm-secret-bg: #efeafb;
+  --mm-shadow-0: none;
+  --mm-shadow-1: 0 1px 2px #18212b1f;
+  --mm-shadow-2: 0 8px 24px #18212b33;
+}
+
+:root {
+  --mm-space-1: 4px;
+  --mm-space-2: 8px;
+  --mm-space-3: 12px;
+  --mm-space-4: 16px;
+  --mm-space-5: 20px;
+  --mm-space-6: 32px;
+  --mm-radius-sm: 4px;
+  --mm-radius-md: 8px;
+  --mm-radius-lg: 12px;
+  --mm-radius-pill: 999px;
+  --mm-target: 44px;
+  --mm-control: 32px;
+  --mm-focus-width: 2px;
+  --mm-frame-write: 2px;
+  --mm-dur-fast: 120ms;
+  --mm-dur-base: 200ms;
+  --mm-ease: cubic-bezier(0.2, 0, 0, 1);
+  --mm-z-toast: 5;
+  --mm-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --mm-font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --mm-dur-fast: 0ms; --mm-dur-base: 0ms; }
+}

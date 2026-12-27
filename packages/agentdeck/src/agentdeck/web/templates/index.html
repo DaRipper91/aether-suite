@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false}'>
+  <title>{% if f %}{{ f }} - {% endif %}agentdeck</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body hx-headers='{{ {"X-Token": token}|tojson }}' class="theme-{{ theme }}">
+<a class="skip" href="#q">Skip to search and items</a>
+<header>
+  <h1 class="brand"><a href="/">agentdeck</a></h1>
+  <span class="muted">{{ total }} items</span>
+  <div class="actions">
+    <button hx-get="/guide" hx-target="#panel">Guide</button>
+    <button hx-get="/doctor" hx-target="#panel">Doctor</button>
+    <button hx-get="/history" hx-target="#panel">History</button>
+    <button hx-get="/undo" hx-target="#dialog">Undo…</button>
+  </div>
+</header>
+
+<nav id="filters" aria-label="Filters">
+  <ul>
+    {% for flt, label in nav %}
+    <li><a href="/?f={{ flt|urlencode }}" {% if flt == f %}aria-current="page"{% endif %}>{{ label }}<span><span class="sr">, </span>{{ counts[flt] }}</span></a></li>
+    {% endfor %}
+  </ul>
+  <h2>Tags</h2>
+  <ul>
+    {% for t, n in tags %}
+    <li><a href="/?f={{ ('tag:' ~ t)|urlencode }}" {% if f == 'tag:' ~ t %}aria-current="page"{% endif %}>#{{ t }}<span><span class="sr">, </span>{{ n }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>
+
+<main>
+  <form id="sel" action="/" method="get">
+    <input type="hidden" name="f" value="{{ f }}">
+    <div class="bar">
+      <input type="search" name="q" id="q" value="{{ q }}" placeholder="Search · filters: kind: scope: tag: enabled: warn: fav: sync:"
+             aria-label="Search" autofocus
+             hx-get="/items" hx-trigger="input changed delay:200ms, search" hx-target="#rows" hx-include="[name=f]">
+    </div>
+    <div class="bar">
+      <span class="muted">Checked rows:</span>
+      {% for verb in ["disable", "enable", "delete"] %}
+      <button hx-post="/plan" hx-vals='{{ {"verb": verb}|tojson }}' hx-include="#sel" hx-target="#dialog">{{ verb|capitalize }}</button>
+      {% endfor %}
+      <button hx-post="/fav/plan" hx-include="#sel" hx-target="#dialog"><span aria-hidden="true">★</span> Fav</button>
+      <input name="tags" placeholder="tags: daily -old" aria-label="Tags" size="14">
+      <button hx-post="/tag/plan" hx-include="#sel" hx-target="#dialog">Tag</button>
+      <span class="sep"></span>
+      <select name="scope" aria-label="Destination scope">
+        {% for sc in scopes %}<option value="{{ sc }}">{{ short(sc.removeprefix('project:')) }}</option>{% endfor %}
+      </select>
+      <input name="path" placeholder="or a project path" aria-label="Project path" size="16">
+      <button hx-post="/plan" hx-vals='{"verb": "copy"}' hx-include="#sel" hx-target="#dialog">Copy to</button>
+      <button hx-post="/plan" hx-vals='{"verb": "move"}' hx-include="#sel" hx-target="#dialog">Move to</button>
+    </div>
+    <div id="dialog"></div>
+    <p id="count" role="status">{{ items|length }} of {{ total }} items</p>
+    <div class="table" tabindex="0" role="region" aria-label="Items">
+      <table>
+        <thead><tr><th scope="col"><span class="sr">Select</span></th><th scope="col"><span class="sr">State</span></th>
+          <th scope="col">kind</th><th scope="col">name</th><th scope="col">scope</th><th scope="col">description</th></tr></thead>
+        <tbody id="rows" hx-get="/items" hx-trigger="changed from:body" hx-include="[name=q],[name=f]">
+          {% include "_rows.html" %}
+        </tbody>
+      </table>
+    </div>
+  </form>
+  {% if items|length == 0 %}
+  <section id="empty-state" aria-label="No items" role="region">
+    <h2>No items match your filters</h2>
+    <p class="muted">Try clearing filters or creating a new item.</p>
+    <button hx-get="/" hx-target="main" class="primary">Clear filters</button>
+    <a href="/create" class="button">Create item</a>
+  </section>
+  {% else %}
+  <section id="preview" aria-label="Preview"><p class="muted">Click a name to preview it.</p></section>
+  {% endif %}
+  <section id="panel" aria-label="Doctor and history"></section>
+</main>
+</body>
+</html>

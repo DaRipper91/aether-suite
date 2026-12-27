@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Review composite: the two layers under a rounded mask. Not shipped in the app. -->
+  <defs><clipPath id="mask"><rect width="108" height="108" rx="24"/></clipPath></defs>
+  <g clip-path="url(#mask)">
+
+  <!-- Adaptive icon background: the dark violet of the Aether Core palette, a soft glow behind the glyph, a few stars. -->
+  <defs>
+    <linearGradient id="bg2" x1="54" y1="0" x2="54" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a1454"/>
+      <stop offset="1" stop-color="#140826"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="54" cy="54" r="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d2a99" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#4d2a99" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" fill="url(#bg2)"/>
+  <rect width="108" height="108" fill="url(#glow2)"/>
+  <g fill="#cdbdff">
+    <circle cx="14" cy="18" r="1" opacity="0.8"/>
+    <circle cx="90" cy="14" r="1.2" opacity="0.7"/>
+    <circle cx="96" cy="60" r="0.9" opacity="0.6"/>
+    <circle cx="10" cy="70" r="1.1" opacity="0.6"/>
+    <circle cx="26" cy="94" r="0.9" opacity="0.7"/>
+    <circle cx="82" cy="95" r="1.1" opacity="0.8"/>
+    <circle cx="44" cy="8" r="0.8" opacity="0.6"/>
+    <circle cx="70" cy="100" r="0.8" opacity="0.5"/>
+  </g>
+
+
+  <!-- Adaptive icon foreground. Everything that matters sits inside the 66 dp safe circle (radius 33 around 54,54). -->
+  <defs>
+    <linearGradient id="neon" x1="33" y1="24" x2="75" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fe3d3"/>
+      <stop offset="1" stop-color="#a070ff"/>
+    </linearGradient>
+  </defs>
+  <!-- the orbit, tilted, behind the A -->
+  <ellipse cx="54" cy="58" rx="30" ry="9" transform="rotate(-22 54 58)" fill="none" stroke="url(#neon)" stroke-width="1.6" opacity="0.85"/>
+  <circle cx="69.5" cy="44.5" r="2.8" fill="#4fe3d3"/>
+  <!-- the A: two legs, a crossbar, and a blade-like tail -->
+  <path d="M33 76 L54 24 L75 76" fill="none" stroke="url(#neon)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39.5 62 L68.5 62" fill="none" stroke="url(#neon)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M52 63 L56 63 L54 87 Z" fill="url(#neon)"/>
+  <!-- the crescent in the apex -->
+  <path d="M53.87 40.35 A4.2 4.2 0 1 0 56.76 46.72 A3.5 3.5 0 0 1 53.87 40.35 Z" fill="#d9fff9"/>
+
+  </g>
+</svg>

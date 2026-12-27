@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "data": {
+    "sets": [
+      {
+        "name": "core",
+        "members": [
+          {
+            "kind": "skill",
+            "name": "demo-skill",
+            "where": {
+              "claude": "same",
+              "laptop": "same"
+            }
+          }
+        ],
+        "summary": {
+          "claude": {
+            "present": 1,
+            "total": 1,
+            "differs": 0
+          },
+          "laptop": {
+            "present": 1,
+            "total": 1,
+            "differs": 0
+          }
+        }
+      }
+    ],
+    "tools": [
+      "claude"
+    ],
+    "hosts": {
+      "laptop": "2026-12-01"
+    }
+  },
+  "error": "",
+  "fetched_at": 1766270000.0
+}

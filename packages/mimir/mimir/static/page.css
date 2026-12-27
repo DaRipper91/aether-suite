@@ -1,0 +1,5 @@
+/* Standalone page around the panel. The outer ground follows the panel's theme. */
+html, body { margin: 0; height: 100%; background: var(--mm-bg); }
+body:has(.mm[data-theme="light"]) { background: #e8ecf0; color-scheme: light; }
+body:has(.mm[data-theme="dark"]) { background: #06080b; color-scheme: dark; }
+#mimir { height: 100vh; height: 100dvh; padding: 10px; box-sizing: border-box; }

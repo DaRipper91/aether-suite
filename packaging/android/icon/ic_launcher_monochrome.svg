@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+  <!-- Themed-icon layer (Android 13+): one colour, no gradients. The system recolours it from the wallpaper. -->
+  <ellipse cx="54" cy="58" rx="30" ry="9" transform="rotate(-22 54 58)" fill="none" stroke="#000" stroke-width="2"/>
+  <circle cx="69.5" cy="44.5" r="3" fill="#000"/>
+  <path d="M33 76 L54 24 L75 76" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39.5 62 L68.5 62" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M52 63 L56 63 L54 87 Z" fill="#000"/>
+  <path d="M53.87 40.35 A4.2 4.2 0 1 0 56.76 46.72 A3.5 3.5 0 0 1 53.87 40.35 Z" fill="#000"/>
+</svg>

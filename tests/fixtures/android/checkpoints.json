@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "data": {
+    "rows": [
+      {
+        "repo": "alpha",
+        "kind": "tag",
+        "name": "archive/2026-12-01",
+        "date": "2026-12-01",
+        "state": "only here"
+      }
+    ]
+  },
+  "error": "",
+  "fetched_at": 1766270000.0
+}

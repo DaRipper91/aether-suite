@@ -1,0 +1,134 @@
+# Hexmind model registry. The single source of truth for who is on the team and what each model is
+# for. The lead's roster prompt is GENERATED from these fields (see models.py: Model.description),
+# so a model cannot be described one way in the room and another way in /models.
+#
+# Override any subset for your own machine at ~/.config/hexmind/models.toml (same table names).
+# That file wins, exactly as ~/.config/hexmind/chains/ wins over the bundled chains.
+#
+# Fields
+#   label        display name + vendor, shown to the lead and the user
+#   best_at      what to give this model. This is the routing signal.
+#   avoid_for    what NOT to give it. Prevents the misuse the report warns about.
+#   domains      auditor.DOMAINS values this model is strong in; drives ranking and assignment
+#   verify       how availability is checked: path | ollama | env
+#   weight       preference, higher wins ties. opencode models are favoured (plan R5).
+#   think        per-model reasoning-trace flag (replaces the hardcoded think:false in backends.py)
+#   variant      provider-specific reasoning effort, where the CLI accepts one
+#   opt_in       only joins with --with NAME
+#   text_only    cannot see local files: never leads, never audits, skipped by relay rotation
+#   tier         cloud | local
+#   model        for cloud: provider/model id. for local: the exact Ollama tag from /api/tags.
+
+# OpenCode models are not listed here: the room takes them from `opencode models`, so only ones
+# your OpenCode offers can show. Add a table to the user file under a member's name to tune it.
+
+[models.claude]
+label = "Claude Code"
+best_at = "careful multi-file code changes, refactoring, code review, debugging, planning, writing docs"
+domains = ["architecture", "implementation", "refactor", "review", "debugging", "docs", "tests"]
+cli = "claude"
+verify = "path"
+tier = "cloud"
+weight = 60
+color = "orange1"
+footprint = "cloud · careful and thorough"
+enabled = false
+
+[models.agy]
+label = "Google Gemini"
+best_at = "very large context reading, deep reasoning, polyglot code generation, web research, UI/frontend work"
+domains = ["research", "ui", "implementation", "architecture"]
+cli = "agy"
+verify = "path"
+tier = "cloud"
+weight = 60
+color = "cyan"
+footprint = "cloud · large context"
+enabled = false
+
+[models.codex]
+label = "OpenAI Codex"
+best_at = "fast focused implementation, writing tests, shell scripting and automation"
+domains = ["implementation", "tests", "shell"]
+cli = "codex"
+verify = "path"
+tier = "cloud"
+weight = 60
+color = "green"
+footprint = "cloud · fast and focused"
+enabled = false
+
+[models.copilot]
+label = "GitHub Copilot CLI"
+best_at = "GitHub-aware implementation, Actions and workflows, repo conventions. Edits files but cannot run shell commands"
+avoid_for = "anything needing command execution or test runs"
+domains = ["implementation", "shell", "general"]
+cli = "copilot"
+verify = "path"
+tier = "cloud"
+weight = 40
+color = "white"
+footprint = "cloud · edits only, no shell"
+enabled = false
+
+[models.jules]
+label = "Google Jules"
+best_at = "long-running self-contained coding tasks that come back as a pull request against the GitHub copy of the repo"
+avoid_for = "local or uncommitted work — it never sees your working tree; give it only code that is already pushed"
+domains = ["implementation", "refactor", "docs"]
+cli = "jules"
+verify = "env"
+env = "JULES_API_KEY"
+opt_in = true
+text_only = true
+tier = "cloud"
+weight = 30
+color = "magenta"
+footprint = "cloud · minutes to hours, returns a PR"
+enabled = false
+
+[models.qwen]
+label = "local qwen2.5-coder:7b via Ollama"
+best_at = "small self-contained text jobs — summarize, classify, triage, draft short text"
+avoid_for = "files and tools entirely: it is text-only, so paste in everything it needs"
+domains = ["docs", "general"]
+cli = "ollama"
+model = "qwen2.5-coder:7b"
+verify = "ollama"
+tier = "local"
+opt_in = true
+text_only = true
+weight = 20
+color = "yellow"
+footprint = "local · shares one Ollama slot with qwen-large"
+enabled = false
+
+[models.qwen-large]
+label = "local qwen2.5-coder:latest via Ollama"
+best_at = "the same text-only work as qwen but on the larger build — slower, better when qwen would struggle"
+avoid_for = "files and tools entirely; evicting qwen to load this one is a real cost"
+domains = ["implementation", "research", "docs"]
+cli = "ollama"
+model = "qwen2.5-coder:latest"
+verify = "ollama"
+tier = "local"
+opt_in = true
+text_only = true
+weight = 20
+color = "gold1"
+footprint = "local · shares one Ollama slot with qwen"
+enabled = false
+
+[models.kimi]
+label = "Moonshot AI Kimi Code"
+best_at = "1M-token context with deep extended thinking — general implementation and second opinions on large-context tasks"
+avoid_for = "very large prompts: it takes the prompt as an argv token, so it can hit the OS arg-length limit"
+domains = ["research", "implementation", "architecture"]
+cli = "kimi"
+verify = "path"
+tier = "cloud"
+weight = 50
+color = "red"
+footprint = "cloud · 1M context"
+variant = "max"
+enabled = false

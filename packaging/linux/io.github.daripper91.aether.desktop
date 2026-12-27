@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Aether
+GenericName=AI Dashboard
+Comment=Dashboard for your AI setup: fleet, firewall, agent team, toolkit and workspace
+Exec=aether
+TryExec=aether
+Icon=io.github.daripper91.aether
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.daripper91.aether
+Categories=Development;
+Keywords=AI;agent;dashboard;Claude;Codex;Hexmind;agentdeck;Mimir;

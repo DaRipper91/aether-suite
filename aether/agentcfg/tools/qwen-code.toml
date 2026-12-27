@@ -1,0 +1,14 @@
+id = "qwen-code"
+name = "Qwen Code"
+binaries = ["qwen"]
+packages = { rpm = [], npm = ["@qwen-code/qwen-code"] }
+paths = ["~/.qwen"]
+credential_files = ["~/.qwen/oauth_creds.json"]
+global_instructions = ["~/.qwen/QWEN.md"]
+project_instructions = ["QWEN.md"]
+skills = []
+agents = []
+dictated = ["~/.qwen/QWEN.md"]
+verified_on = ""
+source = "observed on this machine only"
+notes = "Loading rules not verified against documentation."

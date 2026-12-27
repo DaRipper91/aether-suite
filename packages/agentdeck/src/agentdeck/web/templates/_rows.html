@@ -1,0 +1,13 @@
+{% for i in items %}
+<tr class="{% if not i.enabled %}off{% endif %}">
+  <td><input type="checkbox" name="id" value="{{ i.id }}" aria-label="Select {{ i.name }} ({{ scope(i) }})"></td>
+  <td class="mark" title="{{ state_text(i) }}"><span aria-hidden="true">{{ mark(i) }}</span>{% if state_text(i) %}<span class="sr">{{ state_text(i) }}</span>{% endif %}</td>
+  <td>{{ i.kind }}</td>
+  <td><a href="#preview" hx-get="/item?id={{ i.id|urlencode }}" hx-target="#preview">{{ i.name }}<span class="sr"> ({{ scope(i) }})</span></a></td>
+  <td class="muted">{{ scope(i) }}</td>
+  <td class="desc">{{ i.description }}</td>
+</tr>
+{% else %}
+<tr><td colspan="6" class="muted">No items match.</td></tr>
+{% endfor %}
+{% if oob %}<template><p id="count" role="status" hx-swap-oob="true">{{ items|length }} of {{ total }} items</p></template>{% endif %}

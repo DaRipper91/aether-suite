@@ -1,0 +1,43 @@
+# Aether for CachyOS / Arch Linux. Built, installed and started in a clean Arch container (x86_64)
+# by packaging/arch/build.sh, which packages a checkout's current commit.
+# The `armory/` and `agentic/` directories are not packaged: the wheel contains only `aether/`.
+pkgname=aether-suite
+pkgver=0.4.0
+pkgrel=1
+pkgdesc="Desktop AI dashboard: fleet, firewall, agent team, toolkit and workspace in one window"
+arch=('any')
+url="https://github.com/DaRipper91/aether-suite"
+license=('MIT')
+depends=('python>=3.11' 'pyside6' 'python-pyte' 'hicolor-icon-theme')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+optdepends=('qt6-webengine: show the Mímir control deck inside the window (otherwise a card is shown)'
+            'git: repositories board and checkpoints'
+            'ripgrep: find in files'
+            'github-cli: CI state on the repositories board'
+            'kdeconnect: copy to phone'
+            'sshfs: copy to phone')
+# Needs a tagged release (v$pkgver) on GitHub. Until one exists, build from a checkout instead.
+source=("aether-$pkgver.tar.gz::https://github.com/DaRipper91/aether-suite/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "Aether-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "Aether-$pkgver"
+  desktop-file-validate packaging/linux/io.github.daripper91.aether.desktop
+  # environment.py and cli.py import no Qt, so this works in a build chroot without a display.
+  PYTHONPATH=. python -c "import aether.environment, aether.cli"
+}
+
+package() {
+  cd "Aether-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 packaging/linux/io.github.daripper91.aether.desktop \
+    "$pkgdir/usr/share/applications/io.github.daripper91.aether.desktop"
+  install -d "$pkgdir/usr/share/icons"
+  cp -r packaging/linux/icons/hicolor "$pkgdir/usr/share/icons/"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

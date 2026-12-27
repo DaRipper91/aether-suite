@@ -1,0 +1,41 @@
+tool = "antigravity"          # the `agy` CLI
+version_tested = "1.5.32"
+verified_on = "2026-12-18"
+source = "loaded-rule lists saved in ~/.gemini/antigravity-cli/conversations, and agy's bundled docs/rules.md"
+
+[global]
+files = ["~/.gemini/GEMINI.md"]
+plugin_rules = "~/.gemini/config/plugins/*/rules/*.md"   # AGENTS.md / GEMINI.md, or `trigger: always_on`
+mode = "all"
+status = "tested"
+
+[project]
+bound = "git_root"            # outside a git repository only the start folder is read
+order = "general_first"
+names = ["AGENTS.md", "GEMINI.md"]
+per_directory = "all"
+rules_dir = ".agents/rules"
+rules_dir_trigger = "always_on"   # a rule file without this trigger is not loaded
+dedupe = "realpath"               # two folder files that are one file load once; the global file is not counted
+file_cap = 24000                  # characters; the rest of a longer file is cut off
+status = "tested"
+
+[lazy]
+mode = "none"                 # whether files are picked up later, when a tool opens a folder, is not tested
+status = "unverified"
+
+[imports]
+syntax = "inline"             # @[label](path) is pasted into the file that holds it, not listed as a file
+status = "tested"
+
+[[note]]
+text = "@[label](path) includes are expanded inside the file that holds them, so they are not listed separately."
+status = "tested"
+
+[[note]]
+text = "Rules found later, when a tool opens a file elsewhere, are not predicted."
+status = "unverified"
+
+[[note]]
+text = "Past a 20,000-token budget for always-on rules, agy lists a file's path instead of its text."
+status = "doc"

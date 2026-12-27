@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Mímir
+GenericName=Agent Config Firewall
+Comment=Review and safely edit the rules, memory, hooks and settings your AI coding agents load
+Exec=mimir open
+TryExec=mimir
+Icon=io.github.daripper91.mimir
+Terminal=false
+StartupNotify=false
+Categories=Development;
+Keywords=AI;agent;Claude;Codex;opencode;Copilot;Gemini;rules;memory;hooks;skills;settings;audit;
+Actions=stop;
+
+[Desktop Action stop]
+Name=Stop the Mímir server
+Exec=mimir stop

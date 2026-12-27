@@ -1,0 +1,14 @@
+id = "crush"
+name = "Crush"
+binaries = ["crush"]
+packages = { rpm = [], npm = [] }
+paths = ["~/.crush", "~/.config/crush", "~/.local/share/crush"]
+credential_files = []
+global_instructions = []
+project_instructions = ["CRUSH.md"]
+skills = []
+agents = []
+dictated = []
+verified_on = ""
+source = "observed on this machine only"
+notes = "Loading rules not verified against documentation."

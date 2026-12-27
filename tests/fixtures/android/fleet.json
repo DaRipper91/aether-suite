@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "data": {
+    "hosts": {
+      "laptop": {
+        "kind": "linux",
+        "arch": "x86_64",
+        "pkg": "pacman",
+        "aliases": [
+          "lap"
+        ],
+        "snapshot": {
+          "generated": "2026-12-01T08:00:00Z",
+          "total": 2,
+          "by_kind": {
+            "skill": 1,
+            "agent": 1
+          },
+          "mcp_servers": 1
+        }
+      },
+      "phone": {
+        "kind": "android",
+        "arch": "aarch64",
+        "pkg": "pkg",
+        "aliases": [],
+        "snapshot": null
+      }
+    }
+  },
+  "error": "",
+  "fetched_at": 1766270000.0
+}

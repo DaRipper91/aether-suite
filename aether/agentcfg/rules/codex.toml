@@ -1,0 +1,36 @@
+tool = "codex"
+version_tested = "0.179.0"
+verified_on = "2026-12-18"
+source = "https://learn.chatgpt.com/docs/agent-configuration/agents-md"   # was developers.openai.com/codex/guides/agents-md; the page body was read through a summary, not verbatim
+
+[global]
+files = ["{CODEX_HOME|~/.codex}/AGENTS.override.md", "{CODEX_HOME|~/.codex}/AGENTS.md"]
+mode = "first"                # the first non-empty file only
+status = "doc"
+
+[project]
+bound = "git_root"            # from the project root down to the working directory; without a root, only the working directory
+order = "general_first"
+names = ["AGENTS.override.md", "AGENTS.md"]
+per_directory = "first"       # at most one file per directory
+names_from_config = "project_doc_fallback_filenames"
+byte_cap = 32768
+byte_cap_from_config = "project_doc_max_bytes"
+config_file = "{CODEX_HOME|~/.codex}/config.toml"
+status = "doc"
+
+[lazy]
+mode = "none"
+status = "doc"
+
+[imports]
+syntax = "none"
+status = "doc"                # the page does not mention imports
+
+[[note]]
+text = "Files are joined root to leaf with blank lines, so nearer files come later and override earlier guidance. Adding stops at the byte cap."
+status = "doc"
+
+[[note]]
+text = "Built once per run (once per session in the TUI), not per prompt."
+status = "doc"

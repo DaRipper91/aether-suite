@@ -1,0 +1,14 @@
+id = "antigravity"
+name = "Antigravity CLI (agy)"
+binaries = ["agy"]
+packages = { rpm = [], npm = [] }
+paths = ["~/.gemini", "~/.gemini/antigravity-cli"]
+credential_files = ["~/.gemini/google_accounts.json"]
+global_instructions = ["~/.gemini/GEMINI.md"]
+project_instructions = ["GEMINI.md", "AGENTS.md"]
+skills = ["~/.gemini/skills"]
+agents = ["~/.gemini/agents"]
+dictated = ["~/.gemini/GEMINI.md"]
+verified_on = ""
+source = "observed on this machine: its files live under ~/.gemini (see the agentdeck-agy memory)"
+notes = "Loading rules not verified against documentation."

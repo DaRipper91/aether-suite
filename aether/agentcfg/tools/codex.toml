@@ -1,0 +1,14 @@
+id = "codex"
+name = "Codex CLI"
+binaries = ["codex"]
+packages = { rpm = [], npm = ["@openai/codex"] }
+paths = ["~/.codex"]
+credential_files = ["~/.codex/auth.json"]
+global_instructions = ["~/.codex/AGENTS.md", "~/.codex/AGENTS.override.md"]
+project_instructions = ["AGENTS.override.md", "AGENTS.md"]
+skills = ["~/.codex/skills"]
+agents = ["~/.codex/agents"]
+dictated = ["~/.codex/AGENTS.md", "~/.codex/AGENTS.override.md", "~/.codex/config.toml"]
+verified_on = "2026-12-18"
+source = "https://developers.openai.com/codex/guides/agents-md"
+notes = "One file per directory, concatenated root to leaf, capped at project_doc_max_bytes (32 KiB default)."

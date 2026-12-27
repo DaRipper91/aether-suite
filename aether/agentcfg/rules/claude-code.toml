@@ -1,0 +1,53 @@
+tool = "claude-code"
+version_tested = "2.1.352"
+verified_on = "2026-12-18"
+source = "https://code.claude.com/docs/en/memory"
+
+[global]
+files = ["~/.claude/CLAUDE.md"]
+mode = "all"
+status = "doc"
+
+[project]
+bound = "filesystem"          # CLAUDE.md in the working directory and every directory above it
+order = "general_first"       # the highest directory first, the working directory last
+names = ["CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"]
+per_directory = "all"
+rules_dir = ".claude/rules"   # rules without a `paths` list load at launch; with one, when a matching file is used
+# Whether AGENTS.md is read is a setting ("Project instructions"), found in settings.json under this key
+# (user, then project, then local settings; the later one wins). Run on 2.1.352 with --settings overrides:
+#   claude-md-or-agents-md (default)  AGENTS.md only when no CLAUDE.md exists at or above the working directory
+#   claude-md-and-agents-md           AGENTS.md in every folder, after that folder's CLAUDE.md files
+#   claude-md                         CLAUDE.md files only
+#   managed-only                      no user or project instruction file is recorded at all
+instruction_files_key = ["pluginConfigs", "cc-plugin-agents-md@builtin", "options", "instructionFiles"]
+instruction_files_default = "claude-md-or-agents-md"
+# Run on 2.1.352: a project CLAUDE.md that is the same real file as one already loaded (the user file, or an
+# earlier project file) is dropped; an AGENTS.md is dropped only when it is the same file as a project
+# CLAUDE.md already loaded, NOT when it is the same file as the user file.
+dedupe = "claude"
+auto_memory = "~/.claude/projects/{slug}/memory/MEMORY.md"   # seen as type AutoMem in session records
+status = "tested"
+
+[lazy]
+mode = "below_cwd"            # a CLAUDE.md in a sub-folder loads once a file there is read, written or edited
+status = "doc"
+
+[imports]
+syntax = "@path"
+relative_to = "importing_file"
+max_depth = 4
+skip_code = true
+status = "tested"             # 2026-12-18, Claude Code 2.1.352: a chain loaded 4 hops past CLAUDE.md and stopped at the fifth
+
+[[note]]
+text = "Files are concatenated, not overridden. Closer to the working directory is read last; when two files disagree Claude may follow either."
+status = "doc"
+
+[[note]]
+text = "AGENTS.md is read only when no CLAUDE.md or CLAUDE.local.md exists at or above the working directory (Claude Code 2.1.277 or later)."
+status = "tested"
+
+[[note]]
+text = "An InstructionsLoaded hook can log each load as it happens; installing it is opt-in."
+status = "doc"

@@ -1,0 +1,14 @@
+[Unit]
+Description=Mímir — agent rules, memory & hooks panel (127.0.0.1:8766)
+Documentation=https://github.com/DaRipper91/mimir
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/lib/mimir
+ExecStart=/usr/bin/mimir serve
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

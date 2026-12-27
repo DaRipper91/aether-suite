@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- tile: the banner's deep ground with its teal hairline -->
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#06121e" stroke="#134e4a" stroke-width="2"/>
+  <!-- the deck, fanned as in docs/assets/banner.svg: Claude violet left, agy sky right -->
+  <g transform="translate(24 46) rotate(-24)">
+    <rect x="-9" y="-30" width="18" height="30" rx="4" fill="#a855f7"/>
+  </g>
+  <g transform="translate(40 46) rotate(24)">
+    <rect x="-9" y="-30" width="18" height="30" rx="4" fill="#38bdf8"/>
+  </g>
+  <!-- front card (brand mark: themes.app_icon() recolours this fill to the theme's primary) -->
+  <g id="brand-mark">
+    <rect x="22" y="14" width="20" height="34" rx="4" fill="#10b981" stroke="#06121e" stroke-width="2"/>
+  </g>
+  <!-- toolkit lines on the front card -->
+  <rect x="26" y="20" width="12" height="3" rx="1.5" fill="#06121e"/>
+  <rect x="26" y="26" width="8" height="3" rx="1.5" fill="#06121e"/>
+  <rect x="26" y="32" width="10" height="3" rx="1.5" fill="#06121e"/>
+</svg>

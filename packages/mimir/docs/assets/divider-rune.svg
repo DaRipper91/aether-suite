@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="100%" height="28" role="img" aria-label="section divider">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#5fe3a1" stop-opacity="0"/><stop offset=".5" stop-color="#8fd3e8"/><stop offset="1" stop-color="#5fe3a1" stop-opacity="0"/></linearGradient></defs>
+<style>.sh{animation:sw 4.5s ease-in-out infinite}@keyframes sw{from{transform:translateX(-300px)}to{transform:translateX(1200px)}}
+.r{animation:gl 3s ease-in-out infinite}@keyframes gl{50%{opacity:.45}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+<line x1="0" y1="14" x2="1200" y2="14" stroke="#263240" stroke-width="1.5"/>
+<rect class="sh" x="0" y="13" width="300" height="2" fill="url(#g)"/>
+<circle cx="600" cy="14" r="12" fill="#0b0e13" stroke="#263240" stroke-width="1.5"/>
+<path class="r" d="M595 20 V8 M605 20 V8 M595 8 L605 14 M605 8 L595 14" stroke="#5fe3a1" stroke-width="1.8" fill="none"/>
+</svg>

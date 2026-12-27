@@ -1,0 +1,15 @@
+<h2 tabindex="-1" autofocus>Doctor</h2>
+<p class="muted">{{ findings|selectattr("level", "equalto", "error")|list|length }} errors ·
+  {{ findings|selectattr("level", "equalto", "warn")|list|length }} warnings ·
+  {{ findings|selectattr("level", "equalto", "info")|list|length }} info
+  {% if not probe %}· <button hx-post="/doctor/probe" hx-target="#panel">Probe MCP servers</button>{% endif %}</p>
+<table>
+  <thead><tr><th scope="col">level</th><th scope="col">kind</th><th scope="col">name</th><th scope="col">problem</th></tr></thead>
+  <tbody>
+  {% for f in findings if f.level != "info" %}
+  <tr><td class="{{ f.level }}">{{ f.level }}</td><td>{{ f.item.kind if f.item }}</td>
+    <td>{% if f.item %}<a href="#preview" hx-get="/item?id={{ f.item.id|urlencode }}" hx-target="#preview">{{ f.item.name }}</a>{% endif %}</td>
+    <td>{{ f.message }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>

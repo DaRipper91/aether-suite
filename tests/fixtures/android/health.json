@@ -1,0 +1,13 @@
+{
+  "version": "0.0.0",
+  "api": 1,
+  "platform": "linux",
+  "sources": [
+    "fleet",
+    "skills",
+    "skillsets",
+    "repos",
+    "activity",
+    "checkpoints"
+  ]
+}

@@ -1,0 +1,12 @@
+<!-- @dsCard group="Workspace" height=260 -->
+<style>body{margin:0;background:var(--bg-primary);} .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;} .lbl{font:400 11px var(--font-mono);color:var(--fg-secondary);margin:0 0 6px;}</style>
+<div class="ae-root ae-desktop">
+  <div class="ae-window is-focused"><pre class="ae-code"><span class="ln">1</span><span class="com"># Reap the child so no PTY outlives the window.</span>
+<span class="ln">2</span><span class="kw">class</span> <span class="cls">PtyWorker</span>(QThread):
+<span class="ln">3</span>    <span class="kw">def</span> <span class="fn">stop</span>(<span class="kw">self</span>) -&gt; <span class="kw">None</span>:
+<span class="ln">4</span>        os.waitpid(<span class="kw">self</span>._pid, <span class="num">0</span>)
+<span class="ln">5</span>        log(<span class="str">"pty closed"</span>)
+<span class="ln">6</span>
+<span class="ln">7</span><span class="mdh">## Workspace</span>
+<span class="ln">8</span>Pairs an editor with a <span class="mdb">**real**</span> terminal.</pre></div>
+</div>

@@ -1,0 +1,14 @@
+id = "cline"
+name = "Cline"
+binaries = ["cline"]
+packages = { rpm = [], npm = ["cline"] }
+paths = ["~/.cline"]
+credential_files = []
+global_instructions = []
+project_instructions = [".clinerules"]
+skills = []
+agents = []
+dictated = []
+verified_on = ""
+source = "observed on this machine only"
+notes = "Loading rules not verified against documentation."

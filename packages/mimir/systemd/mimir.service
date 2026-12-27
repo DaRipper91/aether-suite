@@ -1,0 +1,16 @@
+[Unit]
+Description=Mímir — agent rules, memory & hooks editor (127.0.0.1:8766)
+After=default.target
+
+[Service]
+Type=simple
+# install.sh rewrites MIMIR_DIR to where you unzipped it
+WorkingDirectory=MIMIR_DIR
+ExecStart=MIMIR_DIR/.venv/bin/python -m mimir serve
+Restart=on-failure
+RestartSec=3
+# never give it more than your own user can do
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

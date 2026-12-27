@@ -1,0 +1,28 @@
+# Maintainer: DaRipper91 <https://github.com/DaRipper91>
+# Mímir for CachyOS / Arch Linux. CI builds this from the checked-out tree; to build a release by hand:
+#   makepkg -si        (fetches the tagged source tarball from GitHub)
+pkgname=mimir-agents
+pkgver=0.2.3
+pkgrel=1
+pkgdesc="Review and safely edit the rules, memory, hooks and settings your AI coding agents load"
+arch=('any')
+url="https://github.com/DaRipper91/mimir"
+license=('MIT')
+depends=('python>=3.11' 'python-fastapi' 'uvicorn' 'xdg-utils' 'hicolor-icon-theme')
+optdepends=('libnotify: desktop notice if the server fails to start')
+checkdepends=('desktop-file-utils' 'appstream')
+source=("mimir-$pkgver.tar.gz::https://github.com/DaRipper91/mimir/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+check() {
+  cd "mimir-$pkgver"
+  desktop-file-validate packaging/linux/io.github.daripper91.mimir.desktop
+  appstreamcli validate --no-net --explain packaging/linux/io.github.daripper91.mimir.metainfo.xml
+  PYTHONPATH=. python -c "import mimir.__main__, mimir.scan, mimir.edits, mimir.hooks"
+}
+
+package() {
+  cd "mimir-$pkgver"
+  sh packaging/linux/stage.sh "$pkgdir"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

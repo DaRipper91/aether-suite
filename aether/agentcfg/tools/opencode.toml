@@ -1,0 +1,14 @@
+id = "opencode"
+name = "OpenCode"
+binaries = ["opencode"]
+packages = { rpm = [], npm = ["opencode-ai"] }
+paths = ["~/.opencode", "~/.config/opencode", "~/.local/share/opencode", "~/.local/state/opencode", "~/.cache/opencode"]
+credential_files = ["~/.local/share/opencode/auth.json"]
+global_instructions = ["~/.config/opencode/AGENTS.md"]
+project_instructions = ["AGENTS.md", "opencode.json"]
+skills = ["~/.config/opencode/skills"]
+agents = ["~/.config/opencode/agents"]
+dictated = ["~/.config/opencode/opencode.json"]
+verified_on = "2026-12-18"
+source = "https://opencode.ai/docs/instructions.md"
+notes = "The v2 docs say the instructions array is parsed but not yet resolved, so only AGENTS.md is active on v2. Must be tested on the installed version."

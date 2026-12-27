@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="deckBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06121e"/>
+      <stop offset="50%" stop-color="#062e28"/>
+      <stop offset="100%" stop-color="#020a10"/>
+    </linearGradient>
+    <linearGradient id="cardGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="cardGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="cardGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+    <linearGradient id="deckTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#e6fffa"/>
+      <stop offset="70%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="deckLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="deckGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes fanCard1 {
+      0%, 100% { transform: translate(110px, 120px) rotate(-14deg); }
+      50% { transform: translate(105px, 115px) rotate(-18deg); }
+    }
+    @keyframes fanCard2 {
+      0%, 100% { transform: translate(120px, 120px) rotate(0deg); }
+      50% { transform: translate(120px, 110px) rotate(0deg) scale(1.04); }
+    }
+    @keyframes fanCard3 {
+      0%, 100% { transform: translate(130px, 120px) rotate(14deg); }
+      50% { transform: translate(135px, 115px) rotate(18deg); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { r: 12px; opacity: 0.6; }
+      50% { r: 18px; opacity: 1; filter: drop-shadow(0 0 8px #34d399); }
+    }
+    .card-left { animation: fanCard1 6s ease-in-out infinite; transform-origin: 0 0; }
+    .card-mid  { animation: fanCard2 6s ease-in-out infinite; transform-origin: 0 0; }
+    .card-right { animation: fanCard3 6s ease-in-out infinite; transform-origin: 0 0; }
+    .core-pulse { animation: pulseRing 4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .card-left, .card-mid, .card-right, .core-pulse { animation: none !important; }
+    }
+  </style>
+
+  <rect width="900" height="240" rx="16" fill="url(#deckBg)" stroke="#134e4a" stroke-width="1.5"/>
+  <rect x="1" y="1" width="898" height="238" rx="15" fill="none" stroke="url(#deckLineGrad)" stroke-width="1"/>
+
+  <!-- Background Grid Mesh -->
+  <g stroke="#1e293b" stroke-width="0.6" stroke-dasharray="3 6" opacity="0.4">
+    <line x1="40" y1="40" x2="860" y2="40"/>
+    <line x1="40" y1="120" x2="860" y2="120"/>
+    <line x1="40" y1="200" x2="860" y2="200"/>
+    <line x1="240" y1="20" x2="240" y2="220"/>
+    <line x1="560" y1="20" x2="560" y2="220"/>
+  </g>
+
+  <!-- Layered Deck Cards Motif -->
+  <!-- Card 1: Left (Claude Purple) -->
+  <g class="card-left">
+    <rect x="-35" y="-55" width="70" height="110" rx="8" fill="#1e1b4b" stroke="url(#cardGrad3)" stroke-width="2" opacity="0.85"/>
+    <line x1="-22" y1="-35" x2="22" y2="-35" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="-22" y1="-20" x2="10" y2="-20" stroke="#a855f7" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="20" r="10" fill="none" stroke="#c084fc" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 3: Right (Gemini Blue) -->
+  <g class="card-right">
+    <rect x="-35" y="-55" width="70" height="110" rx="8" fill="#082f49" stroke="url(#cardGrad2)" stroke-width="2" opacity="0.85"/>
+    <line x1="-22" y1="-35" x2="22" y2="-35" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="-22" y1="-20" x2="15" y2="-20" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="0" cy="20" r="10" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card 2: Center Primary (Codex / Toolkit Emerald) -->
+  <g class="card-mid" filter="url(#deckGlow)">
+    <rect x="-38" y="-58" width="76" height="116" rx="9" fill="#064e3b" stroke="url(#cardGrad1)" stroke-width="2.5"/>
+    <!-- Toolkit Stack Lines inside Card -->
+    <line x1="-24" y1="-38" x2="24" y2="-38" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-24" y1="-24" x2="12" y2="-24" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-24" y1="-10" x2="20" y2="-10" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <!-- Shield / Doctor Symbol in Center Card -->
+    <circle class="core-pulse" cx="0" cy="22" r="14" fill="#047857" stroke="#34d399" stroke-width="1.5"/>
+    <polygon points="0,14 7,19 7,27 0,31 -7,27 -7,19" fill="#a7f3d0"/>
+  </g>
+
+  <!-- Typography & Wordmark -->
+  <g transform="translate(230, 0)">
+    <!-- Brand Title -->
+    <text x="0" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" 
+          font-weight="900" font-size="54" letter-spacing="4" fill="url(#deckTextGrad)" filter="url(#deckGlow)">
+      AGENTDECK
+    </text>
+
+    <!-- Version Badge -->
+    <g transform="translate(410, 72)">
+      <rect width="66" height="24" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+      <text x="33" y="16" font-family="ui-monospace, monospace" font-size="11" font-weight="700" 
+            fill="#a7f3d0" text-anchor="middle">v0.1.0</text>
+    </g>
+
+    <!-- Tagline -->
+    <text x="2" y="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" 
+          font-weight="500" font-size="19" letter-spacing="1.5" fill="#94a3b8">
+      Your whole agent toolkit, <tspan fill="#34d399" font-weight="700">one deck.</tspan>
+    </text>
+
+    <!-- Ecosystem Pills -->
+    <g transform="translate(2, 178)">
+      <!-- Claude Code -->
+      <rect x="0" y="0" width="118" height="26" rx="13" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+      <circle cx="14" cy="13" r="4" fill="#c084fc"/>
+      <text x="26" y="17" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#e9d5ff">Claude Code</text>
+
+      <!-- Codex -->
+      <rect x="130" y="0" width="94" height="26" rx="13" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+      <circle cx="144" cy="13" r="4" fill="#34d399"/>
+      <text x="156" y="17" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#a7f3d0">Codex</text>
+
+      <!-- agy (Gemini) -->
+      <rect x="236" y="0" width="82" height="26" rx="13" fill="#082f49" stroke="#0ea5e9" stroke-width="1"/>
+      <circle cx="250" cy="13" r="4" fill="#38bdf8"/>
+      <text x="262" y="17" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#bae6fd">agy</text>
+    </g>
+  </g>
+
+  <!-- Bottom Accent Gradient Line -->
+  <rect x="30" y="237" width="840" height="2" fill="url(#deckLineGrad)"/>
+</svg>

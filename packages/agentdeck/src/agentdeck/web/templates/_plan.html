@@ -1,0 +1,18 @@
+<section class="dialog" aria-labelledby="plan-title">
+  <h2 id="plan-title">{{ title or ("Plan: " ~ p.summary) }}</h2>
+  {% for s in p.skipped %}<p class="warn">skip · {{ s }}</p>{% endfor %}
+  {% if lines %}
+  <pre>{% for ln in lines %}{{ ln }}
+{% endfor %}</pre>
+  <form>
+    <input type="hidden" name="verb" value="{{ verb }}">
+    {% for i in ids %}<input type="hidden" name="id" value="{{ i }}">{% endfor %}
+    <input type="hidden" name="scope" value="{{ scope }}">
+    <input type="hidden" name="path" value="{{ path }}">
+    <button class="primary" hx-post="{{ action or '/apply' }}" hx-include="closest form" hx-target="#dialog" autofocus>{{ button or "Apply" }}</button>
+    <button type="button" hx-get="/blank" hx-target="#dialog">Cancel</button>
+  </form>
+  {% else %}
+  <p>Nothing to do.</p><button type="button" hx-get="/blank" hx-target="#dialog" autofocus>Close</button>
+  {% endif %}
+</section>

@@ -1,0 +1,64 @@
+<!-- @dsCard group="Showcase" height=600 width=960 page -->
+<style>body{margin:0;background:var(--bg-primary);} .row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;} .lbl{font:400 11px var(--font-mono);color:var(--fg-secondary);margin:0 0 6px;}</style>
+<div class="ae-root ae-desktop" style="display:grid;grid-template-columns:176px 1fr 1fr;grid-template-rows:auto 1fr auto;gap:var(--space-10);height:600px">
+  <div style="grid-row:1 / 3"><nav class="ae-nav" aria-label="Views">
+    <div class="ae-nav-brand">ᛞ · AETHER</div>
+    <button class="ae-nav-item"><span class="ae-ws">ᚱ</span>Room<span class="ae-key">1</span></button>
+    <button class="ae-nav-item"><span class="ae-ws">ᛞ</span>Deck<span class="ae-key">2</span></button>
+    <button class="ae-nav-item"><span class="ae-ws">ᛗ</span>Mímir<span class="ae-key">3</span></button>
+    <button class="ae-nav-item" aria-current="page"><span class="ae-ws">ᚹ</span>Workspace<span class="ae-key">4</span></button>
+    <div class="ae-nav-sep"></div>
+    <button class="ae-nav-item ae-nav-settings"><span class="ae-ws">ᛝ</span>Settings<span class="ae-key">^,</span></button>
+  </nav></div>
+  <div class="ae-window" style="grid-column:2;grid-row:1 / 3;display:flex;flex-direction:column">
+    <div class="ae-pane-title">Explorer<span class="ae-dots"><i></i><i></i><i></i></span></div>
+    <div class="ae-tree" style="flex:1">
+      <div class="ae-tree-item is-dir"><span class="g">▾ </span>aether/</div>
+      <div class="ae-tree-item is-dir"><span class="g">  ▸ </span>config/</div>
+      <div class="ae-tree-item is-dir"><span class="g">  ▾ </span>core/</div>
+      <div class="ae-tree-item is-py" aria-selected="true"><span class="g">    ├ </span>pty_worker.py</div>
+      <div class="ae-tree-item is-py"><span class="g">    └ </span>bus.py</div>
+      <div class="ae-tree-item is-dir"><span class="g">  ▸ </span>theme/</div>
+      <div class="ae-tree-item is-dir"><span class="g">  ▸ </span>ui/</div>
+      <div class="ae-tree-item is-dir"><span class="g">▸ </span>tests/</div>
+    </div>
+  </div>
+  <div style="grid-column:3;grid-row:1 / 3;display:grid;grid-template-rows:1fr 1fr;gap:var(--space-10);min-height:0">
+    <div class="ae-window is-focused" style="display:flex;flex-direction:column;min-height:0">
+      <div class="ae-tabs"><button class="ae-tab" aria-selected="true">pty_worker.py</button><button class="ae-tab">bus.py</button></div>
+      <pre class="ae-code" style="flex:1;font-size:12px"><span class="ln">1</span><span class="com"># Reap the child so no PTY outlives the window.</span>
+<span class="ln">2</span><span class="kw">class</span> <span class="cls">PtyWorker</span>(QThread):
+<span class="ln">3</span>    <span class="kw">def</span> <span class="fn">stop</span>(<span class="kw">self</span>) -&gt; <span class="kw">None</span>:
+<span class="ln">4</span>        os.waitpid(<span class="kw">self</span>._pid, <span class="num">0</span>)
+<span class="ln">5</span>        log(<span class="str">"pty closed"</span>)</pre>
+    </div>
+    <div class="ae-window" style="display:flex;flex-direction:column;min-height:0">
+      <div class="ae-pane-title">Terminal<span class="ae-dots"><i></i><i></i><i></i></span></div>
+      <div style="transform:scale(.82);transform-origin:top left;width:122%"><div class="ae-fetch">
+  <div class="ae-fetch-art" aria-hidden="true">ᛞ</div>
+  <dl>
+    <span class="head"><b>aether</b>@<b>asahi</b></span>
+    <span class="rule">──────────────────────</span>
+    <dt>host</dt><dd>asahi (ARM64)</dd>
+    <dt>wm</dt><dd>Aether 0.2.0 · PySide6</dd>
+    <dt>views</dt><dd>ᚱ Room · ᛞ Deck · ᛗ Mímir · ᚹ Workspace</dd>
+    <dt>palette</dt><dd>Aether Core</dd>
+    <dt>font</dt><dd>JetBrains Mono 14</dd>
+    <dt>term</dt><dd>pyte VT100 · zsh</dd>
+    <div class="ae-swatches">
+      <i style="background:var(--fg-primary)"></i><i style="background:var(--fg-secondary)"></i><i style="background:var(--fg-muted)"></i><i style="background:var(--border)"></i><i style="background:var(--bg-tertiary)"></i><i style="background:var(--bg-secondary)"></i>
+      <i style="background:var(--accent-crimson)"></i><i style="background:var(--accent-amber)"></i><i style="background:var(--accent-lime)"></i><i style="background:var(--accent-cyan)"></i><i style="background:var(--accent-purple)"></i>
+    </div>
+  </dl>
+</div></div>
+    </div>
+  </div>
+  <div style="grid-column:1 / 4"><div class="ae-status">
+    <span class="ae-seg is-gold">ᚹ WORKSPACE</span>
+    <span class="ae-seg is-raised">main ⇡1</span>
+    <span class="ae-status-spacer"></span>
+    <span class="ae-chip">~/Projects/Aether</span>
+    <button class="ae-seg is-right is-cyan is-theme">ᛜ AETHER CORE</button>
+    <span class="ae-seg is-right is-lime">asahi · arm64</span>
+  </div></div>
+</div>

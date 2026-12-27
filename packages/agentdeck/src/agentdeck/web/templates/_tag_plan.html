@@ -1,0 +1,11 @@
+<section class="dialog" aria-labelledby="plan-title">
+  <h2 id="plan-title" tabindex="-1" autofocus>Review tag change</h2>
+  <pre>{% for line in lines %}{{ line }}
+{% endfor %}</pre>
+  <form>
+    {% for i in ids %}<input type="hidden" name="id" value="{{ i }}">{% endfor %}
+    <input type="hidden" name="tags" value="{{ tags }}">
+    <button class="primary" hx-post="/tag" hx-include="closest form" hx-target="#dialog" autofocus>Apply tags</button>
+    <button type="button" hx-get="/blank" hx-target="#dialog">Cancel</button>
+  </form>
+</section>

@@ -1,0 +1,27 @@
+<h2 tabindex="-1" autofocus>{{ it.name }} <small class="muted">{{ it.id }}</small></h2>
+<dl>
+  <dt>path</dt><dd>{{ short(it.path) }}</dd>
+  <dt>scope</dt><dd>{{ scope(it) }}</dd>
+  <dt>state</dt><dd>{{ "disabled" if not it.enabled else "read-only" if it.readonly else "enabled" }}</dd>
+  <dt>tags</dt><dd>{{ it.extra.tags|join(", ") or "-" }}</dd>
+  {% if usage_text(it) %}<dt>used</dt><dd>{{ usage_text(it) }}</dd>{% endif %}
+  {% if it.extra.link %}<dt>links to</dt><dd>{{ short(it.extra.link) }}</dd>{% endif %}
+  {% if it.extra.sync %}<dt>copy of</dt><dd>{{ it.extra.sync_source }} · {{ STATES[it.extra.sync][0] }} {{ STATES[it.extra.sync][1] }}</dd>{% endif %}
+  {% if copies %}<dt>copies</dt><dd>{% for c in copies %}{{ c }}{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+</dl>
+{% for w in it.warnings %}<p class="warn">⚠ {{ w }}</p>{% endfor %}
+<div class="bar">
+  {% if editable %}<button hx-get="/edit?id={{ it.id|urlencode }}" hx-target="#panel">Edit</button>{% endif %}
+  {% for verb in (["disable", "delete"] if it.enabled else ["enable", "delete"]) %}
+  <button hx-post="/plan" hx-vals='{{ {"verb": verb, "id": it.id}|tojson }}' hx-target="#dialog">{{ verb|capitalize }}</button>
+  {% endfor %}
+  <button hx-post="/fav/plan" hx-vals='{{ {"id": it.id}|tojson }}' hx-target="#dialog"><span aria-hidden="true">★</span> {{ "Unfavorite" if it.extra.favorite else "Favorite" }}</button>
+  {% if it.extra.sync %}
+  {% for verb, label in [("push", "Push source to copy"), ("pull", "Pull copy to source"), ("detach", "Detach")] %}
+  <button hx-post="/plan" hx-vals='{{ {"verb": verb, "id": it.id}|tojson }}' hx-target="#dialog">{{ label }}</button>
+  {% endfor %}
+  {% endif %}
+</div>
+{% if diff %}<h3>Diff (a/ = source, b/ = this copy)</h3><pre class="diff">{{ diff }}</pre>{% endif %}
+{% if it.description %}<p class="desc"><em>{{ it.description }}</em></p>{% endif %}
+<article class="md">{{ html|safe }}</article>

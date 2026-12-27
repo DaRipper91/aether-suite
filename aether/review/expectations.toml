@@ -1,0 +1,67 @@
+# What each kind of document is expected to hold. A gap is only "this part was not found".
+# `any` are words looked for in headings and text. `source` says where the expectation comes from.
+[[expect]]
+type = "readme"
+part = "what it is"
+any = ["#"]
+source = "Aether default"
+
+[[expect]]
+type = "readme"
+part = "install or setup"
+any = ["install", "setup", "getting started", "quick start"]
+source = "Aether default"
+
+[[expect]]
+type = "readme"
+part = "usage"
+any = ["usage", "how to use", "run it", "running", "examples", "quick start"]
+source = "Aether default"
+
+[[expect]]
+type = "agent-instructions"
+part = "how to verify work"
+any = ["test", "verify", "verification", "lint"]
+source = "Aether default"
+
+[[expect]]
+type = "agent-instructions"
+part = "what not to do"
+any = ["never", "do not", "don't", "must not"]
+source = "Aether default"
+
+[[expect]]
+type = "skill"
+part = "a name in the frontmatter"
+frontmatter = "name"
+source = "https://agentskills.io/specification"
+
+[[expect]]
+type = "skill"
+part = "a description in the frontmatter"
+frontmatter = "description"
+source = "https://agentskills.io/specification"
+
+[[expect]]
+type = "runbook"
+part = "steps"
+any = ["step", "1.", "procedure"]
+source = "Aether default"
+
+[[expect]]
+type = "runbook"
+part = "how to undo"
+any = ["undo", "rollback", "roll back", "restore", "revert", "recover"]
+source = "Aether default"
+
+[[expect]]
+type = "plan"
+part = "a goal"
+any = ["goal", "why", "purpose", "context"]
+source = "Aether default"
+
+[[expect]]
+type = "plan"
+part = "how done is checked"
+any = ["test", "verify", "done when", "acceptance", "proof"]
+source = "Aether default"

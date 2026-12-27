@@ -1,0 +1,35 @@
+tool = "gemini-cli"
+version_tested = ""           # not installed on this machine; the rules come from the documentation only
+verified_on = "2026-12-18"
+source = "https://geminicli.com/docs/cli/gemini-md/"
+
+[global]
+files = ["~/.gemini/GEMINI.md"]
+mode = "all"
+status = "doc"
+
+[project]
+bound = "git_root"            # the page says parents are searched but not where the search stops: git root is a guess
+order = "general_first"
+names = ["GEMINI.md"]         # the file name is configurable (context.fileName in settings.json)
+per_directory = "all"
+status = "unverified"
+
+[lazy]
+mode = "ancestors_of_target"  # when a tool touches a file or folder, that folder and its ancestors are scanned, up to a trusted root
+status = "doc"
+
+[imports]
+syntax = "@path"
+relative_to = "importing_file"
+max_depth = 0                 # not stated
+md_only = true
+status = "unverified"
+
+[[note]]
+text = "/memory show prints the combined context; /memory reload forces a re-scan."
+status = "doc"
+
+[[note]]
+text = "The page says Gemini CLI was replaced by Antigravity CLI on 18 June 2026 for unpaid-tier and Google One users; Antigravity has no verified rule here yet."
+status = "doc"

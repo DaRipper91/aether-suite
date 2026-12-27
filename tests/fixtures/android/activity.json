@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "data": {
+    "events": [
+      {
+        "when": 1766266400.0,
+        "source": "alpha",
+        "text": "Start alpha",
+        "path": "alpha"
+      },
+      {
+        "when": 1766262800.0,
+        "source": "beta",
+        "text": "Start beta",
+        "path": "beta"
+      }
+    ],
+    "notes": [
+      "Mímir not read"
+    ]
+  },
+  "error": "",
+  "fetched_at": 1766270000.0
+}

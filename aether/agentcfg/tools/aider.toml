@@ -1,0 +1,14 @@
+id = "aider"
+name = "Aider"
+binaries = ["aider"]
+packages = { rpm = [], npm = [] }
+paths = ["~/.aider", "~/.aider.chat.history.md", "~/.aider.input.history", "~/.aider.conf.yml"]
+credential_files = ["~/.aider/oauth-keys.env"]
+global_instructions = []
+project_instructions = ["CONVENTIONS.md", ".aider.conf.yml"]
+skills = []
+agents = []
+dictated = []
+verified_on = ""
+source = "observed on this machine only"
+notes = "Loading rules not verified against documentation."

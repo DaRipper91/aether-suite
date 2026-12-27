@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="aetherBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14052b"/>
+      <stop offset="50%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#1a0835"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#aa8010"/>
+    </linearGradient>
+    <linearGradient id="purpleGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c44dff"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+    <linearGradient id="aetherTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#fff4cc"/>
+      <stop offset="70%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#c44dff"/>
+    </linearGradient>
+    <linearGradient id="aetherLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffd700" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#c44dff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="aetherGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes vortexSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes coreGlow {
+      0%, 100% { opacity: 0.7; transform: scale(1); filter: drop-shadow(0 0 6px #d4af37); }
+      50% { opacity: 1; transform: scale(1.08); filter: drop-shadow(0 0 14px #ffd700); }
+    }
+    @keyframes orbitAether {
+      0% { transform: rotate(0deg) translateX(46px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(46px) rotate(-360deg); }
+    }
+    .vortex-outer {
+      transform-origin: 120px 120px;
+      animation: vortexSpin 20s linear infinite;
+    }
+    .vortex-inner {
+      transform-origin: 120px 120px;
+      animation: vortexSpin 12s linear infinite reverse;
+    }
+    .aether-core {
+      transform-origin: 120px 120px;
+      animation: coreGlow 4s ease-in-out infinite;
+    }
+    .aether-orbiter {
+      transform-origin: 120px 120px;
+      animation: orbitAether 6s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vortex-outer, .vortex-inner, .aether-core, .aether-orbiter { animation: none !important; }
+    }
+  </style>
+
+  <!-- Background Canvas -->
+  <rect width="900" height="240" rx="16" fill="url(#aetherBg)" stroke="#3b1366" stroke-width="1.5"/>
+  <rect x="1" y="1" width="898" height="238" rx="15" fill="none" stroke="url(#aetherLineGrad)" stroke-width="1"/>
+
+  <!-- Sacred Geometry / Vortex Motif -->
+  <!-- Outer Filigree Octagram -->
+  <g class="vortex-outer" opacity="0.6">
+    <polygon points="120,62 161,79 178,120 161,161 120,178 79,161 62,120 79,79"
+             fill="none" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <circle cx="120" cy="120" r="54" fill="none" stroke="#6b21a8" stroke-width="1" stroke-dasharray="2 4"/>
+  </g>
+
+  <!-- Inner Sacred Hexagram -->
+  <g class="vortex-inner">
+    <polygon points="120,74 159,97 159,143 120,166 81,143 81,97" 
+             fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+    <polygon points="120,166 159,143 159,97 120,74 81,97 81,143" 
+             fill="none" stroke="url(#purpleGlow)" stroke-width="1.5" transform="rotate(30 120 120)"/>
+  </g>
+
+  <!-- Glowing Core Star -->
+  <g class="aether-core" filter="url(#aetherGlow)">
+    <circle cx="120" cy="120" r="14" fill="url(#goldGrad)"/>
+    <circle cx="120" cy="120" r="6" fill="#ffffff"/>
+  </g>
+
+  <!-- Orbiting Node -->
+  <g class="aether-orbiter">
+    <circle cx="120" cy="120" r="4.5" fill="#c44dff" filter="url(#aetherGlow)"/>
+  </g>
+
+  <!-- Typography & Wordmark -->
+  <g transform="translate(230, 0)">
+    <!-- Brand Title -->
+    <text x="0" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" 
+          font-weight="900" font-size="56" letter-spacing="5" fill="url(#aetherTextGrad)" filter="url(#aetherGlow)">
+      AETHER
+    </text>
+
+    <!-- Version Badge -->
+    <g transform="translate(280, 72)">
+      <rect width="116" height="24" rx="12" fill="#2e0854" stroke="#d4af37" stroke-width="1"/>
+      <text x="58" y="16" font-family="ui-monospace, monospace" font-size="11" font-weight="700" 
+            fill="#ffd700" text-anchor="middle">v0.0 · rebuild</text>
+    </g>
+
+    <!-- Tagline -->
+    <text x="2" y="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" 
+          font-weight="500" font-size="19" letter-spacing="1.5" fill="#e2e8f0">
+      The host for <tspan fill="#ffd700" font-weight="700">your AI team.</tspan>
+    </text>
+
+    <!-- Workstation Host Pills -->
+    <g transform="translate(2, 178)">
+      <!-- Room (Hexmind) -->
+      <rect x="0" y="0" width="88" height="26" rx="13" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+      <circle cx="14" cy="13" r="4" fill="#c084fc"/>
+      <text x="26" y="17" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#e9d5ff">Room</text>
+
+      <!-- Deck (agentdeck) -->
+      <rect x="100" y="0" width="88" height="26" rx="13" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+      <circle cx="114" cy="13" r="4" fill="#34d399"/>
+      <text x="126" y="17" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#a7f3d0">Deck</text>
+
+      <!-- Workspace -->
+      <rect x="200" y="0" width="118" height="26" rx="13" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+      <circle cx="214" cy="13" r="4" fill="#38bdf8"/>
+      <text x="226" y="17" font-family="ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#bae6fd">Workspace</text>
+    </g>
+  </g>
+
+  <!-- Bottom Accent Gradient Line -->
+  <rect x="30" y="237" width="840" height="2" fill="url(#aetherLineGrad)"/>
+</svg>

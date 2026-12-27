@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "data": {
+    "total": 2,
+    "by_kind": {
+      "skill": 1,
+      "agent": 1
+    },
+    "enhanced": 1,
+    "verified_clean": 1,
+    "audit_totals": {
+      "ERROR": 1,
+      "HIGH": 0,
+      "MED": 1,
+      "LOW": 2
+    },
+    "families": [
+      "core"
+    ]
+  },
+  "error": "",
+  "fetched_at": 1766270000.0
+}

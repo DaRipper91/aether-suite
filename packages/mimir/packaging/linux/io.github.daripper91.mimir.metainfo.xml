@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.daripper91.mimir</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Mímir</name>
+  <summary>Review and safely edit what your AI coding agents load</summary>
+  <developer id="io.github.daripper91">
+    <name>DaRipper91</name>
+  </developer>
+  <description>
+    <p>
+      Mímir finds every rule, memory, hook, setting, skill and command that your AI coding agents load
+      (Claude Code, Codex, opencode, agy/Gemini, Copilot CLI, Cursor, Kimi and hcom) and shows them in one
+      local panel at 127.0.0.1, grouped by agent and with symlinks resolved to the real file.
+    </p>
+    <p>It is a safety tool first:</p>
+    <ul>
+      <li>Read-only until you turn on Write; every change shows a unified diff before it is applied</li>
+      <li>Refuses to overwrite a file an agent changed after your preview</li>
+      <li>Backs up before every write; History can undo any change</li>
+      <li>Never deletes: removing moves files into quarantine, and they can be restored</li>
+      <li>Never opens secret files, masks tokens, and opens suspicious files as plain text only</li>
+      <li>Flags risky settings such as pre-approved sudo, skipped permission prompts and noisy hooks</li>
+    </ul>
+    <p>Runs entirely on your machine, works offline, and has light and dark themes.</p>
+  </description>
+  <launchable type="desktop-id">io.github.daripper91.mimir.desktop</launchable>
+  <url type="homepage">https://github.com/DaRipper91/mimir</url>
+  <url type="bugtracker">https://github.com/DaRipper91/mimir/issues</url>
+  <url type="vcs-browser">https://github.com/DaRipper91/mimir</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Write mode on, previewing a change to master rules</caption>
+      <image>https://raw.githubusercontent.com/DaRipper91/mimir/main/docs/screenshot.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The same view in the light theme</caption>
+      <image>https://raw.githubusercontent.com/DaRipper91/mimir/main/docs/screenshot-light.png</image>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Development</category>
+  </categories>
+  <keywords>
+    <keyword>AI</keyword>
+    <keyword>agent</keyword>
+    <keyword>Claude</keyword>
+    <keyword>Codex</keyword>
+    <keyword>hooks</keyword>
+    <keyword>rules</keyword>
+  </keywords>
+  <provides>
+    <binary>mimir</binary>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.3" date="2026-11-20">
+      <description>
+        <p>Safety fixes: undo and restore no longer trust paths stored in the journal or quarantine list, a bad login token now gets a normal rejection instead of an error, and unquoted keys and bearer tokens are masked.</p>
+      </description>
+    </release>
+    <release version="0.2.2" date="2026-11-07">
+      <description>
+        <p>Safety fixes: quarantine now follows the same checks as editing, previews no longer show secrets, more key formats are masked, and odd agent config files no longer break the scan.</p>
+      </description>
+    </release>
+    <release version="0.2.1" date="2026-11-07">
+      <description>
+        <p>Fixes the app icon: the SVG was not well-formed XML, so some desktops showed no icon.</p>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-11-07">
+      <description>
+        <p>First packaged release for Fedora Asahi Remix and CachyOS / Arch.</p>
+        <ul>
+          <li>App-drawer launcher: opens the panel already logged in with a one-time link</li>
+          <li>Design system with light and dark themes, focus rings and 44px touch targets</li>
+          <li>Hold-to-quarantine, and a visible amber frame whenever Write is on</li>
+          <li>Files that are not valid UTF-8 are read-only; undo restores exact bytes</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

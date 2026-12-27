@@ -1,0 +1,14 @@
+id = "cursor"
+name = "Cursor"
+binaries = ["cursor", "cursor-agent"]
+packages = { rpm = ["cursor"], npm = [] }
+paths = ["~/.cursor", "~/.config/Cursor"]
+credential_files = []
+global_instructions = []
+project_instructions = [".cursorrules", ".cursor/rules/*.mdc"]
+skills = []
+agents = []
+dictated = []
+verified_on = ""
+source = "observed on this machine only"
+notes = "Rule file locations not verified against documentation."

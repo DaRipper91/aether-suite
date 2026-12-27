@@ -1,0 +1,14 @@
+id = "gemini-cli"
+name = "Gemini CLI"
+binaries = ["gemini"]
+packages = { rpm = [], npm = ["@google/gemini-cli"] }
+paths = ["~/.gemini"]
+credential_files = ["~/.gemini/oauth_creds.json", "~/.gemini/google_accounts.json"]
+global_instructions = ["~/.gemini/GEMINI.md"]
+project_instructions = ["GEMINI.md"]
+skills = []
+agents = ["~/.gemini/agents"]
+dictated = ["~/.gemini/GEMINI.md"]
+verified_on = "2026-12-18"
+source = "https://geminicli.com/docs/cli/gemini-md/"
+notes = "Shares ~/.gemini with Antigravity on this machine, so the folder is never a leftover while either is installed."
