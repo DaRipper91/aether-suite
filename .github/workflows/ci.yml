@@ -21,3 +21,43 @@ jobs:
       - run: uv venv && uv pip install -e ".[dev]"
       - run: uv run --no-sync ruff check aether tests
       - run: uv run --no-sync pytest -vv
+
+  debian-test:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install git
+        run: apt-get update -qq && apt-get install -y -qq git-core
+      - uses: actions/checkout@v4
+      - name: Run the suite on Debian's own Python and PySide6
+        run: bash packaging/debian/test.sh
+
+  debian-package:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install git
+        run: apt-get update -qq && apt-get install -y -qq git-core
+      - uses: actions/checkout@v4
+      - name: Build, install and start the Debian package
+        run: bash packaging/debian/build.sh
+
+  ubuntu-test:
+    runs-on: ubuntu-latest
+    container: ubuntu:latest
+    steps:
+      - name: Install git
+        run: apt-get update -qq && apt-get install -y -qq git-core
+      - uses: actions/checkout@v4
+      - name: Run the suite on Ubuntu's own Python and PySide6
+        run: bash packaging/debian/test.sh
+
+  ubuntu-package:
+    runs-on: ubuntu-latest
+    container: ubuntu:latest
+    steps:
+      - name: Install git
+        run: apt-get update -qq && apt-get install -y -qq git-core
+      - uses: actions/checkout@v4
+      - name: Build, install and start the Ubuntu package
+        run: bash packaging/debian/build.sh

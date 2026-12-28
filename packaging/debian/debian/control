@@ -1,0 +1,25 @@
+Source: aether-suite
+Section: python
+Priority: optional
+Maintainer: DaRipper91 <noreply@example.invalid>
+Build-Depends: debhelper-compat (= 13), dh-python, python3-all, python3-hatchling,
+ python3-build, python3-installer, desktop-file-utils
+Standards-Version: 4.6.2
+Homepage: https://github.com/DaRipper91/Aether
+Rules-Requires-Root: no
+X-Python3-Version: >= 3.11
+
+Package: aether-suite
+Architecture: all
+Depends: ${python3:Depends}, ${misc:Depends},
+ python3-pyside6.qtcore, python3-pyside6.qtgui, python3-pyside6.qtwidgets, python3-pyside6.qtnetwork,
+ python3-pyte, hicolor-icon-theme
+Recommends: python3-pyside6.qtwebenginewidgets, git, ripgrep
+Suggests: gh, kdeconnect, sshfs
+Description: Desktop AI dashboard: fleet, firewall, agent team, toolkit and workspace
+ Aether is a PySide6 desktop host for an AI setup. The Dashboard shows the
+ fleet, the Mimir firewall and the Hexmind agent team; the Room, Deck and
+ Mimir views embed those tools when they are installed; the Workspace has a
+ file tree, an editor and terminals.
+ .
+ Run `aether --check` to see which parts are available on this machine.

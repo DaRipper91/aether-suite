@@ -73,6 +73,16 @@ The Fleet and Skills cards read two folders that you provide. Without them the c
 | `AETHER_ARMORY_DIR` | A device registry (`hosts/registry.toml`) and inventory snapshots |
 | `AETHER_AGENTIC_ROOT` | A skills catalog with a `ledger.json` |
 
+## Platforms
+
+Linux (any distro with Python 3.12+ and PySide6). A Debian/Ubuntu `.deb` is in
+[`packaging/debian/`](packaging/debian/debian); Fedora and Arch packages are in
+`packaging/fedora/` and `packaging/arch/`. Each has a `build.sh` that builds, installs and
+starts the window once in a clean container, run by CI alongside the pytest suite on that
+distro's own Python/PySide6/pyte packages. PySide6 is split into per-module apt packages on
+Debian/Ubuntu; `python3-pyside6.qtwebenginewidgets` is separate, so the Mímir tab shows its
+fallback card until it is installed.
+
 ## Status
 
 Early and built for one person's setup first. It has been run on Fedora Asahi, CachyOS and Termux.

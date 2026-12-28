@@ -1,0 +1,7 @@
+aether-suite (0.4.0-1) unstable; urgency=medium
+
+  * Debian/Ubuntu package, built from the checkout's current commit by
+    packaging/debian/build.sh (which CI runs). Mirrors the Fedora RPM and
+    Arch PKGBUILD already in this repo.
+
+ -- DaRipper91 <noreply@example.invalid>  Fri, 27 Dec 2026 00:00:00 +0000
