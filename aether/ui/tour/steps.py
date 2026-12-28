@@ -137,11 +137,17 @@ def build_steps(view_meta: dict[str, tuple[str, str, str]], schema: dict[str, li
 
     # ---- 3. dashboard -------------------------------------------------------------------------
     add(Step("dash", "Dashboard", "Dashboard: your setup at a glance",
-             _b("Seven cards, one per data source. Each loads on its own, so one source being down "
+             _b("Eight cards, one per data source. Each loads on its own, so one source being down "
                 "never blocks the others. Cards refresh by themselves every 15 seconds while this "
                 "view is open, and again each time you switch back to it. Text in a card can be "
                 "selected and copied."),
              anchor="view:current", view="dashboard", setup=(("view", "dashboard"),)))
+    add(Step("dash-review", "Dashboard", "Needs review",
+             _b("Everything waiting on you, read-only, in one place: a Hexmind plan waiting for "
+                "approval, Mímir's flagged and quarantined items, and your open, non-draft pull "
+                "requests once you press <b>Check PRs</b>. Nothing here approves, merges or "
+                "dispatches anything; every name is a link to where you act."),
+             anchor="card:Needs review", view="dashboard"))
     add(Step("dash-fleet", "Dashboard", "Fleet",
              _b("Your machines from the armory host registry: name, kind, CPU and package manager, "
                 "then item counts by kind, MCP servers and when the inventory snapshot was taken. "

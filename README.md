@@ -19,7 +19,7 @@
 
 | View | What it does |
 |---|---|
-| **Dashboard** | Read-only cards for machines, security, agents, skills, activity and repositories. A source that is down says so and the rest carry on. |
+| **Dashboard** | Read-only cards: what needs your review (a pending plan, security flags, your open pull requests), machines, security, agents, skills, activity and repositories. A source that is down says so and the rest carry on. |
 | **Room** | [Hexmind](packages/hexmind/): a lead model plans the work, other AI CLIs do it, and a peer audits it. |
 | **Deck** | [agentdeck](packages/agentdeck/): browse, prune and sync skills, agents, commands and MCP servers. |
 | **Mímir** | [Mímir](packages/mimir/): every change to agent rules, hooks and memory is previewed, backed up and undoable. |
