@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New: an **MCP** view (Alt+8) listing every MCP server across your AI tools, with **Probe** and a plan-first **Turn off** / **Turn on**. Needs agentdeck.
 - New: `aether serve` shows the dashboard in a browser at `/`, so a phone needs no app.
 
 - New: `aether serve`, the dashboard's data as read-only JSON for the planned Android app: token, host check, GET only, rate limit, no absolute paths. See `docs/SERVE.md`. Skill sets now carry a per-place `summary`.

@@ -26,6 +26,7 @@
 | **Workspace** | A file tree, a code editor and a real terminal. |
 | **Config** | Finds instruction files an agent loads more than once, and fixes them. |
 | **Map** | Your folders as a treemap: what points at what, and plan-first moves with undo. |
+| **MCP** | Every MCP server across your AI tools: probe it, or turn it off and on after seeing the file changes. Needs agentdeck. |
 
 Every package in `packages/` also runs on its own and never imports Aether.
 

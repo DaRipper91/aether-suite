@@ -20,7 +20,7 @@ HELP_KEY = "F1"
 
 # F1 opens the tour at the first step of the view you are looking at.
 CONTEXT_STEP_IDS = {"dashboard": "dash", "room": "room", "deck": "deck", "mimir": "mimir", "workspace": "ws",
-                    "config": "config", "map": "map"}
+                    "config": "config", "map": "map", "mcp": "mcp"}
 
 # What each editable setting does. A new setting without an entry here fails the tour's tests.
 SETTING_HELP: dict[str, str] = {
@@ -421,6 +421,13 @@ def build_steps(view_meta: dict[str, tuple[str, str, str]], schema: dict[str, li
                 "the instruction-file lists in the session records, never the conversation. The result is "
                 "how many sessions match, differ in order, or show a gap."),
              anchor="view:current", view="config"))
+    # ---- 7d. mcp ------------------------------------------------------------------------------
+    add(Step("mcp", "MCP", "MCP: your servers in one table",
+             _b("Every MCP server your AI tools have configured, with whether it is on. <b>Probe</b> starts "
+                "the selected server and shows whether it answers; <b>Probe all enabled</b> does that for "
+                "each one shown. <b>Turn off</b> and <b>Turn on</b> show the file changes first and write "
+                "only when you confirm. Secrets are never shown. It needs agentdeck."),
+             anchor="view:current", view="mcp", setup=(("view", "mcp"),)))
     # ---- 7c. map ------------------------------------------------------------------------------
     add(Step("map", "Map", "Map: a folder at a glance",
              _b("The workspace folder as boxes sized by what they hold. Click a box to inspect it; "
