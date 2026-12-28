@@ -1,0 +1,17 @@
+#!/usr/bin/env -S make -f
+export PYBUILD_NAME = aether-suite
+# The wheel carries only aether/: armory/ and agentic/ stay in the checkout (see pyproject.toml).
+
+%:
+	dh $@ --with python3 --buildsystem=pybuild
+
+override_dh_auto_install:
+	dh_auto_install
+	install -Dm644 packaging/linux/io.github.daripper91.aether.desktop \
+	    debian/aether-suite/usr/share/applications/io.github.daripper91.aether.desktop
+	install -d debian/aether-suite/usr/share/icons
+	cp -r packaging/linux/icons/hicolor debian/aether-suite/usr/share/icons/
+
+override_dh_auto_test:
+	desktop-file-validate packaging/linux/io.github.daripper91.aether.desktop
+	PYTHONPATH=. python3 -c "import aether.environment, aether.cli"

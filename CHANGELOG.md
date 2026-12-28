@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New: a Debian/Ubuntu package (`packaging/debian/`), built and tested in both distros by CI alongside the existing Fedora and Arch packages.
 - New: an **MCP** view (Alt+8) listing every MCP server across your AI tools, with **Probe** and a plan-first **Turn off** / **Turn on**. Needs agentdeck.
 - New: `aether serve` shows the dashboard in a browser at `/`, so a phone needs no app.
 
