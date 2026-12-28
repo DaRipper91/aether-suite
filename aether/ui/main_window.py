@@ -36,6 +36,7 @@ from aether.ui.views.dashboard import DashboardView, default_projects_dir
 from aether.ui.views.deck import DeckView
 from aether.ui.views.find import FindDialog
 from aether.ui.views.map import MapView
+from aether.ui.views.mcp import McpView
 from aether.ui.views.mimir import MimirView
 from aether.ui.views.room import RoomView
 from aether.ui.views.workspace import WorkspaceView
@@ -43,7 +44,7 @@ from aether.watch import Watcher, stray
 
 WATCH_MS = 10_000
 
-VIEWS = ("dashboard", "room", "deck", "mimir", "workspace", "config", "map")
+VIEWS = ("dashboard", "room", "deck", "mimir", "workspace", "config", "map", "mcp")
 
 # view id -> (rune, name, tooltip). The shortcut is Alt+<position>, shown on the rail.
 VIEW_META: dict[str, tuple[str, str, str]] = {
@@ -54,6 +55,7 @@ VIEW_META: dict[str, tuple[str, str, str]] = {
     "workspace": ("ᚹ", "Workspace", "Code Editor & POSIX Terminal (Alt+5)"),
     "config": ("ᚲ", "Config", "Which instruction files each harness loads, and what to fix (Alt+6)"),
     "map": ("ᛚ", "Map", "A folder as a treemap, with inspector and terminal (Alt+7)"),
+    "mcp": ("ᛉ", "MCP", "MCP servers across your AI tools: probe, turn off and on (Alt+8)"),
 }
 
 
@@ -98,6 +100,7 @@ class AetherMainWindow(QMainWindow):
         map_view = MapView(settings, theme, bus)
         map_view.busy_paths = workspace.open_paths
         self._stack.addWidget(map_view)
+        self._stack.addWidget(mark_pane(McpView(theme, bus)))
 
         self._bar = PowerlineBar(theme)
         self._bar.themeClicked.connect(self._open_settings)

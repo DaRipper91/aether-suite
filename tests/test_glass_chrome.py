@@ -168,14 +168,14 @@ def test_pill_tabs_emit_close_requests(qapp, settings, theme):
         tabs.close()
 
 
-def test_main_window_has_six_views_and_stops_its_clock(qapp, tmp_path):
+def test_main_window_has_every_view_and_stops_its_clock(qapp, tmp_path):
     settings = SettingsStore()
     settings.set("general", "workspace_root", str(tmp_path))
     bus = SignalBus()
     window = AetherMainWindow(settings, Theme(settings), bus)
     window.show()
     try:
-        assert len(window._nav_buttons) == len(VIEWS) == 7
+        assert len(window._nav_buttons) == len(VIEWS) == 8
         bus.show_toast.emit("hello", "info")
         assert window._toast.message() == "hello"
         assert window._motion._timer.isActive()

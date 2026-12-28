@@ -158,6 +158,23 @@ _QSS = Template(
     QScrollBar::handle:horizontal:hover {
         background: $accent_gold;
     }
+    QTableView {
+        background-color: $bg_primary;
+        color: $fg_primary;
+        gridline-color: $border_color;
+        border: 1px solid $border_color;
+        selection-background-color: $accent_gold;
+        selection-color: $on_accent;
+        font-size: ${type_control}px;
+    }
+    QHeaderView::section, QTableCornerButton::section {
+        background-color: $bg_secondary;
+        color: $accent_gold;
+        border: none;
+        border-bottom: 1px solid $border_color;
+        padding: 6px 8px;
+        font-weight: 600;
+    }
     #mapInspector {
         background: transparent;
         color: $fg_primary;
