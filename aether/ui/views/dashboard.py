@@ -14,7 +14,8 @@ import time
 from typing import Any
 from urllib.parse import quote, unquote
 
-from PySide6.QtCore import QObject, QRunnable, Qt, QThreadPool, QTimer, Signal
+from PySide6.QtCore import QObject, QRunnable, Qt, QThreadPool, QTimer, QUrl, Signal
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
@@ -27,12 +28,22 @@ from PySide6.QtWidgets import (
 )
 
 from aether.core.bus import SignalBus
-from aether.data import FleetSource, HexmindSource, MimirSource, ReposSource, Result, SkillsSource, Source
+from aether.data import (
+    FleetSource,
+    HexmindSource,
+    MimirSource,
+    ReposSource,
+    Result,
+    ReviewSource,
+    SkillsSource,
+    Source,
+)
 from aether.data.activity import ActivitySource
 from aether.data.defaults import agentic_dir as default_agentic_dir
 from aether.data.defaults import armory_dir as default_armory_dir
 from aether.data.defaults import hexmind_token, mimir_token, port
 from aether.data.defaults import projects_dir as default_projects_dir
+from aether.data.review import PR_LIMIT
 from aether.data.skillsets import SkillSetsSource, tally
 from aether.theme.tokens import Theme
 from aether.ui.glass import GAP, PaneFrame
@@ -175,16 +186,75 @@ def render_repos(data: dict[str, Any]) -> str:
     return f"<table>{''.join(rows)}</table><p>{html.escape(' · '.join(foot))}</p>"
 
 
+PR_TITLE_MAX = 80
+REPO_NAME_MAX = 60
+
+
+def _truncate(text: Any, limit: int) -> str:
+    text = str(text)
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def _pr_line(pr: dict[str, Any]) -> str:
+    repo = _truncate((pr.get("repository") or {}).get("nameWithOwner") or "?", REPO_NAME_MAX)
+    title = _truncate(pr.get("title") or "", PR_TITLE_MAX)
+    label = f"{repo} #{pr.get('number', '?')}: {title}"
+    url = pr.get("url", "")
+    if isinstance(url, str) and url.startswith("https://github.com/"):
+        return "  " + _link("url", url, label)
+    return "  " + html.escape(label)
+
+
+def render_review(data: dict[str, Any]) -> str:
+    """Everything waiting on you: a Hexmind plan, Mímir flags, and (once asked) open PRs.
+
+    Never reports "nothing pending" while a source is down or PRs have not been checked — each
+    of those states gets its own line instead of being silently skipped."""
+    down = data.get("sources_down", [])
+    plan_tasks = data.get("pending_plan_tasks", 0)
+    flag_count = len(data.get("flags", []))
+    quarantined = data.get("quarantined", 0)
+    prs_checked = bool(data.get("prs_checked"))
+    prs = data.get("prs", [])
+
+    lines = []
+    if "Hexmind" in down:
+        lines.append(html.escape("Hexmind is unavailable; a pending plan may not show here."))
+    elif plan_tasks:
+        lines.append(_link("view", "room", f"Hexmind: plan waiting for approval ({plan_tasks} tasks)"))
+
+    if "Mímir" in down:
+        lines.append(html.escape("Mímir is unavailable; flags may not show here."))
+    elif flag_count or quarantined:
+        lines.append(_link("view", "mimir", f"Mímir: {flag_count} flagged · {quarantined} quarantined"))
+
+    if not prs_checked:
+        note = data.get("pr_note")
+        lines.append(html.escape(f"Pull requests: {note}." if note else "Pull requests: press Check PRs to look."))
+    elif prs:
+        lines.append(f"{len(prs)} open pull request{'s' if len(prs) != 1 else ''}:")
+        lines += [_pr_line(pr) for pr in prs]
+        if data.get("pr_limit_reached"):
+            lines.append(html.escape(f"stopped at {PR_LIMIT} results; there may be more"))
+    else:
+        lines.append(html.escape("No open pull requests."))
+
+    if not down and not plan_tasks and not flag_count and not quarantined and prs_checked and not prs:
+        return _lines([html.escape("Nothing pending.")])
+    return _lines(lines)
+
+
 # --- sources and configuration ------------------------------------------------------------------
 
 def default_sources() -> list[tuple[Source, Any, str, str]]:
     """(source, renderer, title, view to open)."""
+    mimir = MimirSource(f"http://127.0.0.1:{port('MIMIR_PORT', 8766)}", mimir_token())
+    hexmind = HexmindSource(f"http://127.0.0.1:{port('HEXMIND_PORT', 8765)}", hexmind_token())
     return [
+        (ReviewSource(mimir, hexmind), render_review, "Needs review", ""),
         (FleetSource(default_armory_dir()), render_fleet, "Fleet", ""),
-        (MimirSource(f"http://127.0.0.1:{port('MIMIR_PORT', 8766)}", mimir_token()),
-         render_security, "Security · Mímir", "mimir"),
-        (HexmindSource(f"http://127.0.0.1:{port('HEXMIND_PORT', 8765)}", hexmind_token()),
-         render_agents, "Agents · Hexmind", "room"),
+        (mimir, render_security, "Security · Mímir", "mimir"),
+        (hexmind, render_agents, "Agents · Hexmind", "room"),
         (SkillsSource(default_agentic_dir()), render_skills, "Skills", "deck"),
         (SkillSetsSource(default_agentic_dir(), default_armory_dir()), render_skillsets, "Skill sets", ""),
         (ActivitySource(default_projects_dir(), f"http://127.0.0.1:{port('MIMIR_PORT', 8766)}",
@@ -324,6 +394,9 @@ class DashboardView(QWidget):
                                 "Asks GitHub, through gh, for the newest run of each repository's branch")
                 card.add_button("Checkpoints…", lambda _=False: bus.checkpoints_requested.emit(),
                                 "Archive tags and bundles, and whether each is on a remote")
+            if isinstance(source, ReviewSource):
+                card.add_button("Check PRs", lambda _=False, s=source: (s.ask_prs(), self.refresh(s.name)),
+                                "Asks GitHub, through gh, for your open, non-draft pull requests")
             pane = PaneFrame(title, card, theme)
             if isinstance(source, (ReposSource, SkillSetsSource, ActivitySource)):   # wide tables: a row each
                 row += column
@@ -350,6 +423,9 @@ class DashboardView(QWidget):
             self._bus.folder_requested.emit(target)
         elif kind == "device":
             self._bus.device_requested.emit(target)
+        elif kind == "url":
+            if target.startswith("https://github.com/"):
+                QDesktopServices.openUrl(QUrl(target))
         elif kind == "set":
             self.show_skill_sets(group=target)
 

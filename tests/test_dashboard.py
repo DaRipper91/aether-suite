@@ -4,6 +4,7 @@ import html
 import re
 import socket
 import time
+from urllib.parse import quote
 
 from aether.core.bus import SignalBus
 from aether.data import Source
@@ -11,6 +12,7 @@ from aether.ui.views.dashboard import (
     DashboardView,
     render_agents,
     render_fleet,
+    render_review,
     render_security,
     render_skills,
 )
@@ -88,6 +90,71 @@ def test_close_stops_timer_and_pool(qapp, theme):
     view = DashboardView(theme, SignalBus(), [(_Fake("a", {}), lambda d: "", "A", "")])
     view.close()
     assert not view._timer.isActive()
+
+
+# --- render_review --------------------------------------------------------------------------
+
+_CLEAN_REVIEW = {"sources_down": [], "pending_plan_tasks": 0, "flags": [], "quarantined": 0,
+                 "prs_checked": True, "prs": []}
+
+
+def test_review_nothing_pending():
+    assert "Nothing pending" in render_review(_CLEAN_REVIEW)
+
+
+def test_review_source_down_is_named_not_silently_dropped():
+    data = {**_CLEAN_REVIEW, "sources_down": ["Mímir"]}
+    out = render_review(data)
+    assert "Mímir" in out and "unavailable" in out
+    assert "Nothing pending" not in out
+
+
+def test_review_prs_not_yet_checked_never_claims_nothing_pending():
+    data = {**_CLEAN_REVIEW, "prs_checked": False}
+    out = render_review(data)
+    assert "Check PRs" in out
+    assert "Nothing pending" not in out
+
+
+def test_review_prs_not_checked_shows_gh_note():
+    data = {**_CLEAN_REVIEW, "prs_checked": False, "pr_note": "gh is not signed in"}
+    assert "gh is not signed in" in render_review(data)
+
+
+def test_review_hostile_pr_title_is_escaped():
+    pr = {"number": 1, "title": "<script>alert(1)</script>", "url": "https://github.com/a/b/pull/1",
+          "repository": {"nameWithOwner": "a/b"}}
+    out = render_review({**_CLEAN_REVIEW, "prs": [pr]})
+    assert "<script>" not in out
+    assert "&lt;script&gt;" in out
+
+
+def test_review_non_github_url_is_not_linked():
+    pr = {"number": 1, "title": "t", "url": "https://evil.example.com/a/b/pull/1",
+          "repository": {"nameWithOwner": "a/b"}}
+    out = render_review({**_CLEAN_REVIEW, "prs": [pr]})
+    assert "evil.example.com" not in out
+    assert "href='url:" not in out
+
+
+def test_review_github_url_is_linked():
+    pr = {"number": 1, "title": "t", "url": "https://github.com/a/b/pull/1",
+          "repository": {"nameWithOwner": "a/b"}}
+    out = render_review({**_CLEAN_REVIEW, "prs": [pr]})
+    assert "href='url:" in out
+
+
+def test_follow_opens_only_github_urls(qapp, theme, monkeypatch):
+    opened = []
+    monkeypatch.setattr("aether.ui.views.dashboard.QDesktopServices.openUrl", lambda url: opened.append(url.toString()))
+    view = DashboardView(theme, SignalBus(), [(_Fake("a", {}), lambda d: "", "A", "")])
+    try:
+        view.follow("url:" + quote("https://evil.example.com/x"))
+        assert opened == []
+        view.follow("url:" + quote("https://github.com/a/b/pull/1"))
+        assert opened == ["https://github.com/a/b/pull/1"]
+    finally:
+        view.close()
     assert view._pool.activeThreadCount() == 0
 
 
