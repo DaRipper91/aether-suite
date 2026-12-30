@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gc
 import os
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -10,6 +11,15 @@ from PySide6.QtWidgets import QApplication
 
 from aether.config.settings import APPLICATION, ORGANIZATION, SettingsStore
 from aether.theme.tokens import Theme
+
+# Python's cycle collector runs on whichever thread happens to allocate when a threshold trips.
+# In this suite that can be a dashboard fetch on a QThreadPool thread, and a collection there
+# finalizes Qt objects left in reference cycles by earlier tests (views, signal relays, pools)
+# off the GUI thread. That fits the intermittent "Fatal Python error: Segmentation fault" in CI:
+# one Ubuntu trace shows the crashing thread as a pooled fetch, "Garbage-collecting".
+# So the automatic collector stays off for the run, and _free_windows collects after every test
+# on the main thread instead.
+gc.disable()
 
 
 @pytest.fixture(scope="session")
@@ -66,11 +76,20 @@ def _free_windows():
     yield
     app = QApplication.instance()
     if app is None:
+        gc.collect()
         return
     from aether.ui.main_window import AetherMainWindow
 
+    freed = False
     for widget in app.topLevelWidgets():
         if isinstance(widget, AetherMainWindow):     # only ours: Qt manages its own popups
             widget.shutdown()
             widget.deleteLater()
+            freed = True
     app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    # Collect here, on the GUI thread, since the automatic collector is off (see the top of this
+    # file). A full pass after a main window goes, a cheap young-generation pass otherwise.
+    if freed:
+        gc.collect()
+    else:
+        gc.collect(1)
